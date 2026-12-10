@@ -1,8 +1,41 @@
+# Zap Technologies — Search & AI Crawler Directives
+# https://zaptechnologies.online
+
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
 
 User-agent: Twitterbot
 Allow: /
@@ -12,3 +45,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin/
+
+Sitemap: https://zaptechnologies.online/sitemap.xml

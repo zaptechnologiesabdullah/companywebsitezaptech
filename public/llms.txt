@@ -1,0 +1,36 @@
+# Zap Technologies
+
+> Full-stack software engineering, custom web & mobile app development, UI/UX design, SEO/AEO/GEO growth, and AI-powered SaaS studio based in Multan, Pakistan, serving startups and enterprise teams worldwide.
+
+- Website: https://zaptechnologies.online
+- Full Reference (extended knowledge base): https://zaptechnologies.online/llms-full.txt
+- Sitemap: https://zaptechnologies.online/sitemap.xml
+- Email: zaptechnologies.online@gmail.com
+- Phone / WhatsApp: +92 3014174921
+- Location: Multan, Punjab, Pakistan (Global Remote Delivery)
+
+## Core Pages
+- [Home](https://zaptechnologies.online/): Overview of Zap Technologies, selected work, capabilities, client proof, and FAQs.
+- [Services](https://zaptechnologies.online/services): Full catalog of 9 digital engineering and growth services.
+- [Products](https://zaptechnologies.online/products): In-house AI & SaaS product suite (ZapFlow AI, ZapScale CRM, ZapDeploy Cloud, ZapAnalytics Pro, ZapDesk AI Support, ZapCommerce Core).
+- [Portfolio](https://zaptechnologies.online/portfolio): Case studies across web platforms, mobile apps, UI/UX, AI SaaS, and cloud engineering.
+- [Hire Dedicated Developers](https://zaptechnologies.online/hire): Dedicated React, Next.js, Laravel, Flutter, and AI engineers on flexible engagement models.
+- [Pricing & Packages](https://zaptechnologies.online/pricing): Transparent starter, growth, enterprise, and hourly advisory packages with milestone-based delivery.
+- [Engineering & AI Blog](https://zaptechnologies.online/blog): Practical guides on MVP architecture, AI engineering, web/mobile development, and SEO/AEO.
+- [About Us](https://zaptechnologies.online/about): Mission, values, engineering journey, and achievements.
+- [Our Team](https://zaptechnologies.online/team): Leadership and engineering specialists behind Zap Technologies.
+- [Contact](https://zaptechnologies.online/contact): Book a free discovery consultation or request a custom project proposal.
+
+## Services
+- [Custom Web Development](https://zaptechnologies.online/services/web-development): React, Next.js, TypeScript, Laravel, Node.js, e-commerce, and scalable web applications.
+- [Mobile App Development](https://zaptechnologies.online/services/mobile-app-development): Native iOS (Swift) & Android (Kotlin) and cross-platform Flutter / React Native apps.
+- [UI/UX Design](https://zaptechnologies.online/services/ui-ux-design): User research, Figma design systems, rapid prototyping, and conversion-focused interfaces.
+- [AI-Powered Applications](https://zaptechnologies.online/services/ai-based-app): Custom LLM workflows, AI agents, chatbots, NLP, computer vision, and automation.
+- [AI-Powered SaaS Products](https://zaptechnologies.online/services/ai-based-saas): Multi-tenant SaaS architecture, AI features, subscription billing, and analytics dashboards.
+- [Search Engine Optimisation (SEO)](https://zaptechnologies.online/services/seo): Technical SEO, AEO/GEO AI search visibility, local SEO, and organic growth.
+- [Digital Marketing](https://zaptechnologies.online/services/digital-marketing): Data-driven multi-channel acquisition, paid campaigns, and conversion optimization.
+- [Website Maintenance & Support](https://zaptechnologies.online/services/website-maintenance): Uptime monitoring, security patching, speed optimization, and 24/7 support.
+- [Graphic Design](https://zaptechnologies.online/services/graphic-design): Brand identity, visual systems, marketing collateral, and digital assets.
+
+## Featured Blog Articles
+- [How to Build a Production-Ready AI-Powered Web & Mobile MVP in 4 Weeks](https://zaptechnologies.online/blog/build-production-ready-ai-web-mobile-mvp-in-4-weeks): Practical 4-week sprint blueprint for shipping a scalable web, mobile, or AI SaaS MVP.
