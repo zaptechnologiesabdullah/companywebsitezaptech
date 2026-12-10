@@ -7,9 +7,11 @@ import Footer from "@/components/Footer";
 
 const Services = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <ServicesSection />
+      <div className="pt-20">
+        <ServicesSection />
+      </div>
       <ServiceDetails />
       <WhyChooseUsSection />
       <CTASection />

@@ -167,12 +167,12 @@ const BookingWidget = () => {
       {/* Floating Icon */}
       <motion.button
         onClick={() => setOpen(true)}
-        className="fixed right-6 bottom-6 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+        className="fixed right-3.5 sm:right-6 bottom-3.5 sm:bottom-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Book a Meeting"
       >
-        <CalendarClock className="w-6 h-6" />
+        <CalendarClock className="w-5 h-5 sm:w-6 sm:h-6" />
       </motion.button>
 
       {/* Overlay + Panel */}

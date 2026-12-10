@@ -3,93 +3,92 @@ import { Users, Cpu, Trophy, LifeBuoy } from "lucide-react";
 
 const usps = [
   {
+    num: "01",
     icon: Users,
-    title: "Customer-Centric Approach",
-    description: "We focus on understanding your business needs and delivering tailored tech solutions that drive real results.",
+    title: "Business-First Discovery",
+    description:
+      "We map your operational bottlenecks and revenue goals before writing a single line of code, ensuring every sprint drives measurable ROI.",
   },
   {
+    num: "02",
     icon: Cpu,
-    title: "Expertise in Technology",
-    description: "Our team is skilled in the latest technologies and methodologies to provide innovative, future-proof solutions.",
+    title: "Production-Grade Architecture",
+    description:
+      "Our engineers build with modern React, Laravel, Flutter, cloud infrastructure, and practical AI — engineered for speed, security, and maintainability.",
   },
   {
+    num: "03",
     icon: Trophy,
-    title: "Proven Track Record",
-    description: "With a strong portfolio of successful projects across industries, we deliver outcomes that matter.",
+    title: "Proven Delivery Record",
+    description:
+      "With 85+ shipped products across 12+ industries, we execute with structured weekly milestones, live staging builds, and zero guesswork.",
   },
   {
+    num: "04",
     icon: LifeBuoy,
-    title: "End-to-End Support",
-    description: "From strategy to execution and beyond, we offer full support throughout the entire development lifecycle.",
+    title: "Long-Term Engineering Support",
+    description:
+      "From launch readiness to uptime monitoring, security patching, and feature scaling, our team stays accountable long after deployment.",
   },
 ];
 
 const WhyChooseUsSection = () => {
   return (
-    <section className="relative py-28 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[hsl(230,70%,30%)]" />
-
-      {/* Floating shapes */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ y: [0, -16, 0], rotate: [0, 4, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-[6%] h-24 w-24 rounded-full border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 18, 0], x: [0, -10, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-16 right-[10%] h-20 w-20 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm rotate-12"
-        />
-      </div>
-
-      {/* Radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/8 blur-[120px]" />
-
-      <div className="container px-4 relative z-10">
+    <section className="py-20 sm:py-28 bg-brand-navy-dark text-white border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16 max-w-2xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-sm font-semibold tracking-widest uppercase text-accent mb-2"
-          >
-            Why Choose Us
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-foreground"
-          >
-            Why Zap Technologies?
-          </motion.h2>
-          <div className="mt-4 mx-auto w-16 h-1 rounded-full bg-accent" />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="h-[2px] w-7 bg-brand-gold-light" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
+                03 / Why Zap Technologies
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
+              Built for Teams That Value Execution
+            </h2>
+          </div>
+
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-md">
+            We operate as an accountable engineering partner — delivering clean code, clear communication, and software that holds up in production.
+          </p>
         </div>
 
-        {/* USP Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {usps.map((usp, i) => (
-            <motion.div
-              key={usp.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="flex gap-5 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-primary-foreground/10 hover:border-primary-foreground/20"
-            >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-accent">
-                <usp.icon className="h-7 w-7" />
-              </div>
-              <div>
-                <h3 className="font-bold text-primary-foreground text-lg mb-2">{usp.title}</h3>
-                <p className="text-sm text-primary-foreground/60 leading-relaxed">{usp.description}</p>
-              </div>
-            </motion.div>
-          ))}
+        {/* 4-Card Architectural Dark Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {usps.map((usp, i) => {
+            const Icon = usp.icon;
+            return (
+              <motion.div
+                key={usp.title}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: i * 0.06 }}
+                className="flex flex-col sm:flex-row gap-5 rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-7 transition-colors hover:border-brand-gold/50 hover:bg-white/[0.05]"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-navy border border-white/15 text-brand-gold-light">
+                  <Icon className="h-5 w-5" />
+                </div>
+
+                <div className="flex-1">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="font-mono text-xs font-bold text-brand-gold-light">
+                      {usp.num}
+                    </span>
+                    <h3 className="font-bold text-white text-lg sm:text-xl">
+                      {usp.title}
+                    </h3>
+                  </div>
+                  <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+                    {usp.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

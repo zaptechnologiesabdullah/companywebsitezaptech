@@ -76,28 +76,31 @@ const sections = [
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white text-slate-900">
       <Header />
 
       {/* Hero */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 bg-gradient-to-br from-primary via-primary/90 to-primary/70 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          {[...Array(4)].map((_, i) => (
-            <motion.div key={i} className="absolute rounded-full bg-background" style={{ width: 100 + i * 50, height: 100 + i * 50, top: `${15 + i * 18}%`, right: `${5 + i * 10}%` }} animate={{ y: [0, -15, 0], opacity: [0.2, 0.5, 0.2] }} transition={{ duration: 5 + i, repeat: Infinity }} />
-          ))}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 bg-white overflow-hidden">
+        {/* Light Background with Subtle Radial Glows & Grid */}
+        <div className="absolute inset-0 pointer-events-none z-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-purple-50/50 via-white to-slate-50/60" />
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#4f46e5 1px, transparent 1px), linear-gradient(90deg, #4f46e5 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[500px] bg-purple-200/40 rounded-full blur-[140px]" />
+          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-indigo-200/30 rounded-full blur-[120px]" />
+          <div className="absolute top-1/2 right-1/4 w-[450px] h-[450px] bg-violet-200/35 rounded-full blur-[130px]" />
         </div>
         <div className="container px-4 relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="flex justify-center mb-4">
-              <div className="w-14 h-14 rounded-2xl bg-background/20 flex items-center justify-center">
-                <Shield className="w-7 h-7 text-primary-foreground" />
+              <div className="w-14 h-14 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center shadow-sm">
+                <Shield className="w-7 h-7 text-purple-600" />
               </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-primary-foreground mb-4">Privacy Policy</h1>
-            <p className="text-primary-foreground/80 max-w-2xl mx-auto text-base sm:text-lg">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">Privacy Policy</h1>
+            <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
               At Zap Technologies, we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data when you visit our website or interact with our services.
             </p>
-            <Badge className="bg-background/20 text-primary-foreground border-0 mt-6">Last Updated: {lastUpdated}</Badge>
+            <Badge className="bg-purple-50 text-purple-700 border border-purple-200 mt-6 shadow-sm hover:bg-purple-100">Last Updated: {lastUpdated}</Badge>
           </motion.div>
         </div>
       </section>
@@ -106,13 +109,13 @@ const PrivacyPolicy = () => {
       <section className="py-16 md:py-20">
         <div className="container px-4 max-w-4xl mx-auto">
           {/* table of contents */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-secondary rounded-2xl p-6 sm:p-8 mb-12">
-            <h2 className="text-lg font-bold text-foreground mb-4">Table of Contents</h2>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-slate-50 border border-slate-100 rounded-2xl p-6 sm:p-8 mb-12 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900 mb-4">Table of Contents</h2>
             <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {sections.map((s, i) => (
                 <li key={i}>
-                  <a href={`#section-${i}`} className="text-sm text-primary hover:underline flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+                  <a href={`#section-${i}`} className="text-sm text-purple-600 hover:underline flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center shrink-0">{i + 1}</span>
                     {s.title}
                   </a>
                 </li>
@@ -124,14 +127,14 @@ const PrivacyPolicy = () => {
           {sections.map((section, i) => (
             <motion.div key={i} id={`section-${i}`} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 scroll-mt-24">
               <div className="flex items-center gap-3 mb-5">
-                <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-foreground">{section.title}</h2>
+                <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-sm font-bold flex items-center justify-center shrink-0 shadow-sm">{i + 1}</span>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">{section.title}</h2>
               </div>
               <div className="space-y-4 pl-11">
                 {section.content.map((item, j) => (
                   <div key={j}>
-                    <h3 className="text-base font-semibold text-foreground mb-1">{item.heading}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                    <h3 className="text-base font-semibold text-slate-800 mb-1">{item.heading}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -139,14 +142,14 @@ const PrivacyPolicy = () => {
           ))}
 
           {/* contact */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-secondary rounded-2xl p-6 sm:p-8 text-center">
-            <Mail className="w-8 h-8 text-primary mx-auto mb-3" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Contact Us</h2>
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto mb-4">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-slate-50 border border-slate-100 rounded-2xl p-6 sm:p-8 text-center shadow-sm">
+            <Mail className="w-8 h-8 text-purple-600 mx-auto mb-3" />
+            <h2 className="text-xl font-bold text-slate-900 mb-2">Contact Us</h2>
+            <p className="text-sm text-slate-600 max-w-lg mx-auto mb-4">
               If you have any questions about this Privacy Policy or how we handle your personal data, please don't hesitate to reach out.
             </p>
-            <p className="text-sm text-foreground font-medium mb-4">privacy@zaptechnologies.com</p>
-            <Button variant="cta" className="rounded-full px-8" asChild>
+            <p className="text-sm text-slate-900 font-medium mb-4">privacy@zaptechnologies.com</p>
+            <Button className="rounded-full px-8 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white border-none shadow-sm" asChild>
               <a href="/contact">Get in Touch</a>
             </Button>
           </motion.div>

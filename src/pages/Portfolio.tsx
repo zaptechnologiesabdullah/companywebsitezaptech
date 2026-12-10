@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -24,106 +25,94 @@ const Portfolio = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
 
       {/* Hero */}
-      <section className="relative py-32 sm:py-40 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[hsl(230,70%,30%)]" />
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            animate={{ y: [0, -18, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-16 left-[10%] h-24 w-24 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm"
-          />
-          <motion.div
-            animate={{ y: [0, 16, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-            className="absolute bottom-20 right-[8%] h-28 w-28 rounded-full border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm"
-          />
-        </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px]" />
+      <section className="pt-32 pb-20 sm:pt-40 sm:pb-24 bg-brand-navy-dark text-white border-b border-white/10">
+        <div className="container px-4 mx-auto max-w-4xl text-center">
+          <div className="inline-flex items-center gap-3 mb-6">
+            <span className="h-px w-8 bg-brand-gold" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-light">
+              Our Work &amp; Case Studies
+            </span>
+            <span className="h-px w-8 bg-brand-gold" />
+          </div>
 
-        <div className="container px-4 relative z-10 text-center max-w-3xl mx-auto">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-sm font-semibold tracking-widest uppercase text-accent mb-3"
-          >
-            Our Portfolio
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6"
-          >
-            Featured Projects
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg sm:text-xl text-primary-foreground/70 leading-relaxed"
-          >
-            Explore our portfolio of successful projects across web, mobile, AI, and cloud — each crafted to deliver real business impact.
-          </motion.p>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+            Featured Products &amp; Client Solutions
+          </h1>
+
+          <p className="mt-6 text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto">
+            Explore our delivered custom software, full-stack web applications, cross-platform mobile apps, and AI workflows built for measurable business impact.
+          </p>
         </div>
       </section>
 
       {/* Category Tabs + Projects Grid */}
-      <section className="py-24 bg-background">
-        <div className="container px-4">
-          {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 border ${
-                  activeCategory === cat
-                    ? "bg-primary text-primary-foreground border-primary shadow-md"
-                    : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
-                }`}
-              >
-                {cat}
-                {cat !== "All" && (
-                  <span className="ml-1.5 text-xs opacity-70">
-                    ({projects.filter((p) => p.category === cat).length})
-                  </span>
-                )}
-              </button>
-            ))}
+      <section className="py-16 sm:py-24 bg-secondary border-b border-border">
+        <div className="container px-4 mx-auto max-w-6xl">
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-12">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "bg-brand-navy text-white"
+                      : "bg-background text-muted-foreground border border-border hover:border-brand-navy/40 hover:text-foreground"
+                  }`}
+                >
+                  {cat}
+                  {cat !== "All" && (
+                    <span
+                      className={`ml-1.5 text-xs ${
+                        isActive ? "text-brand-gold-light" : "text-muted-foreground"
+                      }`}
+                    >
+                      ({projects.filter((p) => p.category === cat).length})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           {/* Projects Grid */}
-          <div className="max-w-6xl mx-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-              >
-                {filteredProjects.map((project, i) => (
-                  <ProjectCard
-                    key={project.title}
-                    project={project}
-                    index={i}
-                    onClick={() => openProject(project)}
-                  />
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {filteredProjects.map((project, i) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  index={i}
+                  onClick={() => openProject(project)}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-14">
-            <Button variant="cta" size="lg" className="rounded-full px-8 text-base group">
-              Contact Us for Your Next Project
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <div className="flex justify-center mt-14">
+            <Button
+              size="lg"
+              className="rounded-lg px-8 h-12 text-sm sm:text-base font-semibold bg-brand-navy hover:bg-brand-navy-mid text-white gap-2"
+              asChild
+            >
+              <Link to="/contact">
+                <span>Start Your Next Project</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </Button>
           </div>
         </div>
@@ -148,39 +137,54 @@ const ProjectCard = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
       onClick={onClick}
-      className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-xl cursor-pointer"
+      className="group relative overflow-hidden rounded-2xl border border-border bg-background hover:border-brand-navy/40 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
     >
-      <div className="relative overflow-hidden aspect-[4/3]">
+      <div className="relative overflow-hidden aspect-[16/10] bg-secondary">
         <img
           src={project.image}
           alt={project.title}
+          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-1">
+
+        <div className="absolute top-3.5 left-3.5 z-10">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-brand-navy bg-background/95 backdrop-blur-sm px-2.5 py-1 rounded-md border border-border">
             {project.category}
           </span>
-          <h3 className="text-lg font-bold text-primary-foreground mb-2">
-            {project.title}
-          </h3>
-          <p className="text-sm text-primary-foreground/80 leading-relaxed line-clamp-2">
+        </div>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/95 via-brand-navy-dark/60 to-transparent p-5 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 text-white">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-gold-light mb-1">
+            {project.category}
+          </span>
+          <h4 className="text-base font-bold text-white mb-1.5">{project.title}</h4>
+          <p className="text-xs text-white/75 line-clamp-2 leading-relaxed mb-3">
             {project.description}
           </p>
-          <p className="text-xs text-accent font-semibold mt-3">Click to view details →</p>
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-gold-light">
+            <span>View Case Study</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </div>
         </div>
       </div>
-      <div className="p-4 transition-opacity duration-300 group-hover:opacity-0">
-        <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-          {project.category}
-        </span>
-        <h3 className="text-base font-bold text-card-foreground mt-1">
-          {project.title}
-        </h3>
+
+      <div className="p-5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-base font-bold text-foreground group-hover:text-brand-navy transition-colors truncate">
+            {project.title}
+          </h3>
+          <p className="text-xs text-muted-foreground truncate mt-0.5">
+            {project.technologies.languages.slice(0, 3).join(" · ")}
+          </p>
+        </div>
+        <div className="w-8 h-8 rounded-lg bg-brand-steel-light group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center text-brand-navy transition-colors shrink-0">
+          <ArrowRight className="w-4 h-4" />
+        </div>
       </div>
     </motion.div>
   );

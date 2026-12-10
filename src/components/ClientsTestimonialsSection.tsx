@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Quote, Star, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { clientLogos, testimonials } from "@/data/clientData";
+import { testimonials } from "@/data/clientData";
+import { motion, AnimatePresence } from "framer-motion";
 
 const ClientsTestimonialsSection = () => {
   const [current, setCurrent] = useState(0);
@@ -9,7 +11,7 @@ const ClientsTestimonialsSection = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+    }, 7000);
     return () => clearInterval(timer);
   }, []);
 
@@ -18,106 +20,119 @@ const ClientsTestimonialsSection = () => {
   const next = () => setCurrent((c) => (c + 1) % testimonials.length);
 
   return (
-    <section className="py-24 bg-muted/40">
-      <div className="container px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-2">
-            Testimonials
+    <section className="py-20 sm:py-28 bg-secondary text-foreground border-b border-border">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
+                05 / Client Reviews
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-[1.12]">
+              What Our Partners Say
+            </h2>
+          </div>
+
+          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-md">
+            Long-term relationships built on predictable delivery, responsive communication, and measurable product impact.
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
-            What Our Clients Say
-          </h2>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-            Real stories from real clients — see the impact our work has had on businesses like yours.
-          </p>
-          <div className="mt-4 mx-auto w-16 h-1 rounded-full bg-accent" />
         </div>
 
-        {/* Client Logos */}
-        <div className="max-w-5xl mx-auto mb-20">
-          <p className="text-center text-sm font-semibold tracking-widest uppercase text-muted-foreground mb-8">
-            Trusted by Leading Brands
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
-            {clientLogos.map((client) => (
-              <div
-                key={client.name}
-                className="flex items-center justify-center h-24 sm:h-28 rounded-xl border border-border bg-card px-6 transition-all duration-300 hover:shadow-md hover:border-primary/20"
+        {/* Testimonial Card */}
+        <div className="max-w-4xl mx-auto">
+          <div className="relative rounded-2xl border border-border bg-card p-8 sm:p-12 md:p-14 shadow-sm">
+            <div className="flex items-center justify-between mb-6">
+              <Quote className="h-9 w-9 text-brand-gold/60" aria-hidden="true" />
+              <div className="flex items-center gap-1" aria-label={`${testimonials[current].rating} out of 5 stars`}>
+                {Array.from({ length: testimonials[current].rating }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-brand-gold text-brand-gold" />
+                ))}
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
               >
-                <img src={client.logo} alt={client.name} className="h-16 sm:h-20 w-auto max-w-[160px] object-contain opacity-80 hover:opacity-100 transition-opacity" />
-              </div>
-            ))}
-          </div>
-        </div>
+                <blockquote className="text-lg sm:text-2xl leading-relaxed text-foreground font-medium tracking-tight mb-8">
+                  &ldquo;{testimonials[current].quote}&rdquo;
+                </blockquote>
 
-        {/* Testimonials Carousel */}
-        <div className="max-w-3xl mx-auto">
-          <div className="relative rounded-2xl border border-border bg-card p-8 sm:p-12 text-center shadow-sm">
-            <Quote className="mx-auto mb-6 h-10 w-10 text-primary/20" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t border-border">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-navy text-brand-gold-light font-bold text-sm">
+                      {testimonials[current].initials}
+                    </div>
+                    <div>
+                      <p className="font-bold text-base text-foreground">
+                        {testimonials[current].name}
+                      </p>
+                      <p className="text-xs sm:text-sm font-medium text-muted-foreground">
+                        {testimonials[current].role}
+                      </p>
+                    </div>
+                  </div>
 
-            {/* Star Rating */}
-            <div className="flex justify-center gap-1 mb-6">
-              {Array.from({ length: testimonials[current].rating }).map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-accent text-accent" />
-              ))}
-            </div>
-
-            <p className="text-lg sm:text-xl leading-relaxed text-foreground/90 italic mb-8">
-              "{testimonials[current].quote}"
-            </p>
-
-            <div className="flex items-center justify-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
-                {testimonials[current].initials}
-              </div>
-              <div className="text-left">
-                <p className="font-semibold text-foreground">
-                  {testimonials[current].name}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {testimonials[current].role}
-                </p>
-              </div>
-            </div>
-
-            {/* Nav Arrows */}
-            <button
-              onClick={prev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
-              aria-label="Previous testimonial"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              onClick={next}
-              className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
-              aria-label="Next testimonial"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+                  {/* Controls */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={prev}
+                      className="h-10 w-10 rounded-md border border-border bg-background text-foreground hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors flex items-center justify-center"
+                      aria-label="Previous testimonial"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={next}
+                      className="h-10 w-10 rounded-md border border-border bg-background text-foreground hover:bg-brand-navy hover:text-white hover:border-brand-navy transition-colors flex items-center justify-center"
+                      aria-label="Next testimonial"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Dots */}
+          {/* Pagination Dots */}
           <div className="flex justify-center gap-2 mt-6">
             {testimonials.map((_, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => setCurrent(i)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
+                className={`h-2 rounded-full transition-all duration-200 ${
                   i === current
-                    ? "w-8 bg-primary"
-                    : "w-2.5 bg-border hover:bg-muted-foreground/30"
+                    ? "w-8 bg-brand-navy"
+                    : "w-2 bg-border hover:bg-brand-steel"
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
+                aria-current={i === current ? "true" : undefined}
               />
             ))}
           </div>
 
-          {/* CTA */}
           <div className="text-center mt-10">
-            <Button variant="outline" size="lg" asChild>
-              <a href="/contact">Get in Touch</a>
+            <Button
+              size="lg"
+              className="rounded-md px-7 h-12 text-sm sm:text-base font-semibold bg-brand-navy hover:bg-brand-navy-mid text-white gap-2"
+              asChild
+            >
+              <Link to="/contact">
+                <span>Work With Us</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </Button>
           </div>
         </div>

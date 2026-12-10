@@ -203,27 +203,31 @@ const ServiceDetailSection = ({ service, index }: { service: ServiceDetail; inde
           className={isEven ? "" : "lg:order-2"}
         >
           <div className="flex items-center gap-3 mb-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600 border border-purple-100 shadow-2xs">
               <service.icon className="h-6 w-6" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-foreground">{service.title}</h3>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{service.title}</h3>
           </div>
-          <p className="text-muted-foreground leading-relaxed mb-6">{service.intro}</p>
+          <p className="text-slate-600 leading-relaxed mb-6 font-normal">{service.intro}</p>
 
           {/* Features */}
           <div className="space-y-3 mb-8">
             {service.features.map((feature) => (
               <div key={feature} className="flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-                <span className="text-foreground text-sm">{feature}</span>
+                <CheckCircle2 className="h-5 w-5 text-purple-600 shrink-0 mt-0.5" />
+                <span className="text-slate-700 text-sm font-medium">{feature}</span>
               </div>
             ))}
           </div>
 
-          <Button variant="cta" className="group relative z-10" asChild>
-            <a href={`/services/${service.slug}`} onClick={(e) => { e.stopPropagation(); window.location.href = `/services/${service.slug}`; }}>
-              Learn More
-              <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
+          <Button 
+            size="lg" 
+            className="rounded-full px-7 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-md shadow-purple-500/20 group relative z-10 border-none hover:scale-105 transition-all" 
+            asChild
+          >
+            <a href={`/services/${service.slug}`}>
+              <span>Explore {service.title}</span>
+              <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
             </a>
           </Button>
         </motion.div>
@@ -236,19 +240,19 @@ const ServiceDetailSection = ({ service, index }: { service: ServiceDetail; inde
           transition={{ duration: 0.5, delay: 0.15 }}
           className={isEven ? "" : "lg:order-1"}
         >
-          <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">Our Process</p>
+          <p className="text-xs font-bold tracking-widest uppercase text-purple-700 mb-4">Our Process</p>
           <div className="space-y-4">
             {service.process.map((step, i) => (
               <div
                 key={step.step}
-                className="flex gap-4 rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:shadow-md hover:border-primary/20"
+                className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all duration-300 hover:shadow-md hover:border-purple-300"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white font-bold text-sm shadow-sm">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground mb-1">{step.step}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                  <h4 className="font-bold text-slate-900 mb-1">{step.step}</h4>
+                  <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -261,27 +265,27 @@ const ServiceDetailSection = ({ service, index }: { service: ServiceDetail; inde
 
 const ServiceDetails = () => {
   return (
-    <section className="py-24 bg-secondary/30">
-      <div className="container px-4">
+    <section className="py-24 bg-slate-50/50 border-t border-slate-100">
+      <div className="container px-4 mx-auto max-w-7xl">
         <div className="text-center mb-16">
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm font-semibold tracking-widest uppercase text-primary mb-2"
+            className="text-xs font-bold tracking-widest uppercase text-purple-700 mb-2"
           >
-            In-Depth
+            In-Depth Overview
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground"
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900"
           >
             Our Expertise, Explained
           </motion.h2>
-          <div className="mt-4 mx-auto w-16 h-1 rounded-full bg-accent" />
+          <div className="mt-4 mx-auto w-16 h-1 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600" />
         </div>
 
         <div className="max-w-6xl mx-auto space-y-24">

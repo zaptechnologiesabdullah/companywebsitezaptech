@@ -1,310 +1,370 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Smartphone, Cloud, Code, ArrowRight, CheckCircle, Users, Briefcase, Star } from "lucide-react";
-import { clientLogos as clientData } from "@/data/clientData";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { clientLogos } from "@/data/clientData";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import portfolio1 from "@/assets/portfolio-1.png";
+import portfolio2 from "@/assets/portfolio-2.png";
+import portfolio3 from "@/assets/portfolio-3.png";
+import portfolio4 from "@/assets/portfolio-4.png";
+import portfolio5 from "@/assets/portfolio-5.png";
 
 const defaults = {
-  headline: "Empowering Your Business with",
-  headline_accent: "Cutting-Edge Technology",
-  subheadline: "Tailored software solutions, cutting-edge mobile apps, and scalable cloud systems designed to propel your business forward.",
-  cta_text: "Get a Quote",
+  subheadline:
+    "We partner with founders and enterprises to architect, design, and ship custom web platforms, mobile apps, and AI software on clear milestones.",
+  cta_text: "Start a Project",
   cta_link: "/contact",
 };
 
-const stats = [
-  { label: "Projects Completed", value: 80, suffix: "+" },
-  { label: "Clients Served", value: 40, suffix: "+" },
-  { label: "Customer Satisfaction", value: 98, suffix: "%" },
-  { label: "Founded", value: 2024, suffix: "" },
+interface ShowcaseItem {
+  id: string;
+  index: string;
+  discipline: string;
+  projectTitle: string;
+  summary: string;
+  outcome: string;
+  stack: string;
+  image: string;
+  href: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: "web",
+    index: "01",
+    discipline: "Web",
+    projectTitle: "Luxora Multi-Vendor Marketplace",
+    summary: "200+ boutique brands unified with automated payouts & real-time inventory sync.",
+    outcome: "$1.2M Q1 GMV · 200+ Vendors",
+    stack: "React · TypeScript · GraphQL · Stripe",
+    image: portfolio2,
+    href: "/portfolio",
+  },
+  {
+    id: "mobile",
+    index: "02",
+    discipline: "Mobile",
+    projectTitle: "GreenLeaf Same-Day Commerce",
+    summary: "Subscription-first mobile commerce with zone-based delivery scheduling.",
+    outcome: "65% Weekly Retention · 95% On-Time",
+    stack: "Flutter · Next.js · Redis · Maps API",
+    image: portfolio3,
+    href: "/portfolio",
+  },
+  {
+    id: "ai-saas",
+    index: "03",
+    discipline: "AI & SaaS",
+    projectTitle: "EduSpark Enterprise LMS",
+    summary: "Auto-scaling learning & AI grading platform built for 15,000+ concurrent students.",
+    outcome: "99.9% Peak Uptime · -60% Grading Time",
+    stack: "React · Python · WebRTC · AWS",
+    image: portfolio5,
+    href: "/portfolio",
+  },
+  {
+    id: "ui-ux",
+    index: "04",
+    discipline: "UI/UX",
+    projectTitle: "PropVault Real Estate Portal",
+    summary: "Map-first property discovery with instant search filters and 3D virtual tours.",
+    outcome: "-70% Search Time · +45% Agent Leads",
+    stack: "Design System · Elasticsearch · Mapbox",
+    image: portfolio4,
+    href: "/portfolio",
+  },
+  {
+    id: "cloud",
+    index: "05",
+    discipline: "Cloud",
+    projectTitle: "Retail High-Traffic Architecture",
+    summary: "Cloud-native commerce rebuild engineered for zero-downtime peak surges.",
+    outcome: "+30% Q1 Revenue · -50% Bounce Rate",
+    stack: "React · Node.js · AWS Load Balancing",
+    image: portfolio1,
+    href: "/portfolio",
+  },
 ];
 
-const AnimatedCounter = ({ value, suffix }: { value: number; suffix: string }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          let start = 0;
-          const duration = 2000;
-          const step = (timestamp: number) => {
-            if (!start) start = timestamp;
-            const progress = Math.min((timestamp - start) / duration, 1);
-            setCount(Math.floor(progress * value));
-            if (progress < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [value, hasAnimated]);
-
-  return <div ref={ref}>{count}{suffix}</div>;
-};
-
 const HeroSection = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const { data: content } = useQuery({
-    queryKey: ['public-site-content', 'hero'],
+    queryKey: ["public-site-content", "hero"],
     queryFn: async () => {
-      const { data, error } = await supabase.from('site_content').select('content').eq('section_key', 'hero').maybeSingle();
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("content")
+        .eq("section_key", "hero")
+        .maybeSingle();
       if (error) throw error;
       return data?.content as Record<string, string> | null;
     },
     staleTime: 5 * 60 * 1000,
   });
 
-  const headline = content?.headline || defaults.headline;
-  const headlineAccent = content?.headline_accent || defaults.headline_accent;
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % showcaseItems.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [isPaused, prefersReducedMotion]);
+
   const subheadline = content?.subheadline || defaults.subheadline;
   const ctaText = content?.cta_text || defaults.cta_text;
   const ctaLink = content?.cta_link || defaults.cta_link;
+  const activeItem = showcaseItems[activeIndex];
 
-  const services = [
-    { icon: Code, label: "Custom Software" },
-    { icon: Smartphone, label: "Mobile Apps" },
-    { icon: Cloud, label: "Cloud Solutions" },
-  ];
+  const lineTransition = (delay: number) =>
+    prefersReducedMotion
+      ? { duration: 0 }
+      : { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-nav">
-      {/* Animated gradient background with parallax */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 will-change-transform">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsl(217_90%_25%)_0%,_hsl(220_40%_10%)_60%,_hsl(220_30%_6%)_100%)]" />
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_30%,_hsl(217_90%_60%)_0%,_transparent_50%),radial-gradient(circle_at_80%_70%,_hsl(217_90%_50%)_0%,_transparent_40%)]" />
+    <section
+      id="top"
+      className="relative min-h-[94svh] flex flex-col justify-between bg-brand-navy-dark text-white overflow-x-clip border-b border-white/10"
+    >
+      {/* Subtle Architectural Hairline Grid Overlay (Zero Blobs) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+        }}
+      />
 
-        {/* Animated gradient blobs */}
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-[hsl(217_90%_40%/0.15)] blur-[100px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], x: [0, -20, 0], y: [0, 30, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] rounded-full bg-[hsl(45_100%_55%/0.08)] blur-[100px]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.15, 1] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[hsl(217_90%_50%/0.1)] blur-[120px]"
-        />
-
-        {/* Floating geometric shapes */}
-        <motion.div
-          animate={{ y: [0, -25, 0], rotate: [0, 8, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-[8%] h-20 w-20 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 20, 0], rotate: [0, -6, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          className="absolute bottom-32 right-[6%] h-28 w-28 rounded-full border border-primary-foreground/10 bg-primary-foreground/[0.03] backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 15, 0], x: [0, -10, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute top-1/3 right-[15%] h-14 w-14 rounded-xl border border-primary-foreground/8 bg-primary-foreground/[0.02] rotate-12"
-        />
-        <motion.div
-          animate={{ y: [0, -12, 0], x: [0, 8, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          className="absolute bottom-1/3 left-[12%] h-10 w-10 rounded-lg border border-accent/10 bg-accent/[0.03]"
-        />
-
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `linear-gradient(hsl(0 0% 100%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100%) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
-      </motion.div>
-
-      {/* Main content with parallax */}
-      <motion.div style={{ y: textY, opacity }} className="relative z-10 container text-center px-4 pt-32 pb-16">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-5 py-2 text-sm font-medium text-primary-foreground/80 backdrop-blur-sm mb-8">
-            <CheckCircle className="h-4 w-4 text-accent" />
-            Trusted by 50+ Businesses Worldwide
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight max-w-5xl mx-auto"
-        >
-          <span className="text-primary-foreground">{headline}</span>{" "}
-          <span className="text-accent relative">
-            {headlineAccent}
-            <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
-              className="absolute -bottom-2 left-0 right-0 h-1 bg-accent/40 rounded-full origin-left"
-            />
-          </span>
-        </motion.h1>
-
-        {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-6 text-lg sm:text-xl text-primary-foreground/65 max-w-2xl mx-auto leading-relaxed"
-        >
-          {subheadline}
-        </motion.p>
-
-        {/* Service pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
-        >
-          {services.map((svc, i) => (
-            <motion.span
-              key={svc.label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
-              className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/10 bg-primary-foreground/[0.05] px-4 py-2 text-sm text-primary-foreground/70 backdrop-blur-sm"
-            >
-              <svc.icon className="h-4 w-4 text-accent" />
-              {svc.label}
-            </motion.span>
-          ))}
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Button
-            variant="cta"
-            size="lg"
-            className="rounded-full px-8 text-base py-6 group shadow-[0_0_30px_hsl(45_100%_55%/0.3)] hover:shadow-[0_0_40px_hsl(45_100%_55%/0.5)] transition-all duration-300"
-            asChild
-          >
-            <a href={ctaLink}>
-              {ctaText}
-              <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
-            </a>
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="rounded-full px-8 text-base py-6 bg-primary-foreground text-nav font-semibold border-none hover:bg-primary-foreground/90 hover:text-nav hover:scale-105 transition-all duration-300"
-            asChild
-          >
-            <a href="/portfolio">See Our Work</a>
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="rounded-full px-8 text-base py-6 border-primary-foreground/20 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 hover:border-primary-foreground/30 transition-all duration-300"
-            asChild
-          >
-            <a href="/contact">Schedule a Demo</a>
-          </Button>
-        </motion.div>
-
-        {/* Stats Counter */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
-          className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.9 + i * 0.1 }}
-              className="flex flex-col items-center gap-1 p-4 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.04] backdrop-blur-sm"
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-accent">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              </div>
-              <div className="text-xs sm:text-sm text-primary-foreground/50 font-medium">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Client Logos */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-16"
-        >
-          <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/30 font-medium mb-6">
-            Trusted by innovative companies
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-            {clientData.slice(0, 6).map((client, i) => (
-              <motion.div
-                key={client.name}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 1.3 + i * 0.1 }}
-                className="h-8 sm:h-10 opacity-30 hover:opacity-60 transition-opacity duration-300 cursor-default"
+      {/* Main Canvas — generous top padding for floating header */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-12 sm:pb-16 flex-1 flex flex-col justify-between">
+        {/* Monumental Full-Width Editorial Display Headline */}
+        <div className="pt-2 pb-10 sm:pb-12 lg:pb-14">
+          <h1 className="font-display font-bold uppercase text-white leading-[0.95] tracking-[-0.035em] text-[clamp(2.55rem,7.2vw,6.4rem)]">
+            <span className="block overflow-hidden">
+              <motion.span
+                className="block"
+                initial={prefersReducedMotion ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={lineTransition(0.04)}
               >
-                <img src={client.logo} alt={client.name} className="h-full w-auto object-contain brightness-0 invert" />
+                We Engineer
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                className="block"
+                initial={prefersReducedMotion ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={lineTransition(0.14)}
+              >
+                Digital Systems That{" "}
+                <span className="font-serif italic font-normal normal-case tracking-[-0.01em] text-brand-gold-light">
+                  scale
+                </span>
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                className="block text-slate-300"
+                initial={prefersReducedMotion ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={lineTransition(0.24)}
+              >
+                Without Compromise.
+              </motion.span>
+            </span>
+          </h1>
+        </div>
+
+        {/* Asymmetric Editorial Lower Deck */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-t border-white/10 pt-8 sm:pt-10 gap-10 lg:gap-0 items-start">
+          {/* Left Deck (5 cols): Buyer Pitch, Primary CTAs & Proof Ledger */}
+          <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-white/10 flex flex-col justify-between">
+            <div>
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-md">
+                {subheadline}
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-xl px-7 h-12 text-sm sm:text-base font-semibold bg-brand-gold hover:bg-brand-gold-light text-brand-navy-dark transition-colors group"
+                >
+                  <Link to={ctaLink} className="inline-flex items-center justify-center gap-2">
+                    <span>{ctaText}</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </Button>
+
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="rounded-xl px-6 h-12 text-sm sm:text-base font-medium border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white hover:border-brand-gold-light/60 transition-colors"
+                >
+                  <a href="#work" className="inline-flex items-center justify-center gap-2">
+                    <span>Selected Work</span>
+                    <ArrowDown className="w-4 h-4 text-brand-gold-light" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            {/* Inline Proof Strip */}
+            <div className="mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-4">
+              <div>
+                <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  85+
+                </div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-slate-400 mt-1">
+                  Shipped
+                </div>
+              </div>
+              <div className="border-l border-white/10 pl-4">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  150+
+                </div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-slate-400 mt-1">
+                  Clients
+                </div>
+              </div>
+              <div className="border-l border-white/10 pl-4">
+                <div className="font-display text-2xl sm:text-3xl font-bold text-brand-gold-light tracking-tight">
+                  2–4 Wk
+                </div>
+                <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-slate-400 mt-1">
+                  MVP Launch
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Deck (7 cols): Clean Stacked Interactive Work Switcher */}
+          <div
+            className="lg:col-span-7 lg:pl-10 min-w-0"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {/* Compact Wrapping Capability Pills — zero scrollbar, zero clipping */}
+            <div
+              role="tablist"
+              aria-label="Featured capabilities and shipped work"
+              className="flex flex-wrap items-center gap-2 pb-4 mb-5 border-b border-white/10"
+            >
+              {showcaseItems.map((item, idx) => {
+                const selected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      setIsPaused(true);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-colors border ${
+                      selected
+                        ? "bg-white/10 border-brand-gold-light/70 text-white font-semibold"
+                        : "bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/25"
+                    }`}
+                  >
+                    <span className={selected ? "text-brand-gold-light" : "text-slate-500"}>
+                      {item.index}
+                    </span>
+                    <span>{item.discipline}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Vertical Stacked Showcase Card — zero image/text overlap at any width */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeItem.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+                className="rounded-xl border border-white/15 bg-white/[0.03] overflow-hidden"
+              >
+                {/* Full-Width Top Visual Frame */}
+                <div className="relative w-full aspect-[16/9] overflow-hidden bg-brand-navy border-b border-white/10">
+                  <img
+                    src={activeItem.image}
+                    alt={activeItem.projectTitle}
+                    className="block w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-gold-light bg-brand-navy-dark/90 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-md">
+                      {activeItem.outcome}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Cleanly Separated Details Block Below Image */}
+                <div className="p-5 sm:p-6 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-gold-light">
+                        Featured Build // {activeItem.index}
+                      </span>
+                      <h2 className="mt-1.5 font-display text-lg sm:text-xl font-bold text-white leading-snug">
+                        {activeItem.projectTitle}
+                      </h2>
+                    </div>
+
+                    <Link
+                      to={activeItem.href}
+                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-gold-light hover:text-white transition-colors group sm:mt-5"
+                    >
+                      <span>Explore Case Study</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  </div>
+
+                  <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                    {activeItem.summary}
+                  </p>
+
+                  <div className="mt-4 pt-4 border-t border-white/10 font-mono text-[11px] text-slate-400">
+                    {activeItem.stack}
+                  </div>
+                </div>
               </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Monochrome Client Trust Strip */}
+      <div className="relative z-10 border-t border-white/10 bg-white/[0.02]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-5">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400 shrink-0">
+            Trusted Across 12+ Industries
+          </span>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap items-center justify-center md:justify-end gap-x-8 gap-y-4">
+            {clientLogos.slice(0, 6).map((client) => (
+              <img
+                key={client.name}
+                src={client.logo}
+                alt={client.name}
+                loading="lazy"
+                className="h-6 sm:h-7 w-auto max-w-[110px] object-contain brightness-0 invert opacity-55 hover:opacity-95 transition-opacity"
+              />
             ))}
           </div>
-        </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.a
-        href="#services"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 group cursor-pointer"
-      >
-        <span className="text-xs uppercase tracking-widest text-primary-foreground/30 group-hover:text-primary-foreground/50 transition-colors">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="w-6 h-6 text-primary-foreground/40 group-hover:text-primary-foreground/60 transition-colors" />
-        </motion.div>
-      </motion.a>
+        </div>
+      </div>
     </section>
   );
 };

@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        cta: "bg-accent text-accent-foreground font-bold hover:bg-accent/90 shadow-md",
+        cta: "bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold shadow-md shadow-purple-500/20 border-none transition-all duration-300 hover:scale-[1.02]",
         navLink: "text-nav-foreground hover:text-nav-active font-semibold bg-transparent",
       },
       size: {

@@ -1,72 +1,48 @@
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 const AboutHero = () => {
   return (
-    <section className="relative py-32 sm:py-40 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[hsl(230,70%,30%)]" />
+    <section className="pt-32 pb-20 sm:pt-40 sm:pb-24 bg-brand-navy-dark text-white border-b border-white/10">
+      <div className="container px-4 mx-auto max-w-4xl text-center">
+        <div className="inline-flex items-center gap-3 mb-6">
+          <span className="h-px w-8 bg-brand-gold" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-light">
+            About Zap Technologies
+          </span>
+          <span className="h-px w-8 bg-brand-gold" />
+        </div>
 
-      {/* Floating shapes */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-16 left-[8%] h-24 w-24 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 18, 0], x: [0, -8, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          className="absolute bottom-20 right-[6%] h-32 w-32 rounded-full border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm"
-        />
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute top-1/3 right-[20%] h-16 w-16 rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm rotate-12"
-        />
-      </div>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+          Engineering Digital Products Built for Long-Term Growth
+        </h1>
 
-      {/* Radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/10 blur-[120px]" />
+        <p className="mt-6 text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl mx-auto">
+          We combine disciplined software engineering with pragmatic product strategy to build web platforms, mobile apps, and AI systems that drive measurable business outcomes.
+        </p>
 
-      <div className="container px-4 relative z-10 text-center max-w-3xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-sm font-semibold tracking-widest uppercase text-accent mb-3"
-        >
-          About Us
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6"
-        >
-          Who We Are
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-lg sm:text-xl text-primary-foreground/70 leading-relaxed mb-8"
-        >
-          At Zap Technologies, we are dedicated to providing innovative technology solutions that empower businesses. Our expert team works with you to craft custom solutions that drive success and transform your business.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Button variant="cta" size="lg" className="text-base px-8 py-6 group" asChild>
-            <a href="#mission">
-              Get to Know Us
-              <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" />
+        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-lg px-8 h-12 text-sm sm:text-base font-semibold bg-brand-gold hover:bg-brand-gold/90 text-brand-navy-dark border-none"
+          >
+            <a href="#mission" className="flex items-center gap-2">
+              <span>Our Story &amp; Mission</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
           </Button>
-        </motion.div>
+
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="rounded-lg px-8 h-12 text-sm sm:text-base font-medium bg-transparent text-white hover:bg-white/10 hover:text-white border-white/25"
+          >
+            <Link to="/portfolio">Explore Our Work</Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

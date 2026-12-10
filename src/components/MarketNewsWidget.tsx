@@ -150,12 +150,12 @@ const MarketNewsWidget = () => {
       {/* Floating Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed left-6 bottom-6 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center"
+        className="fixed left-3.5 sm:left-6 bottom-3.5 sm:bottom-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Market & News"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <TrendingUp className="w-6 h-6" />}
+        {isOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6" />}
       </motion.button>
 
       {/* Popup Panel */}

@@ -2,92 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Zap Technologies Design System — Derived from zap-logo.png
+ * Primary: Brushed Navy Blue (#143C6E) & Steel Blue (#5A82A0)
+ * Accent:  Brushed Metallic Gold (#C89B3C / #916822 / #E8C96B)
+ * All color tokens MUST be HSL.
+ */
 
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 220 30% 12%;
+    --foreground: 215 55% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 30% 12%;
+    --card-foreground: 215 55% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 30% 12%;
+    --popover-foreground: 215 55% 13%;
 
-    --primary: 217 90% 50%;
+    --primary: 213 69% 25%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 20% 96%;
-    --secondary-foreground: 220 30% 12%;
+    --secondary: 210 40% 97%;
+    --secondary-foreground: 215 55% 13%;
 
-    --muted: 220 15% 95%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 210 33% 95%;
+    --muted-foreground: 213 23% 37%;
 
-    --accent: 45 100% 55%;
-    --accent-foreground: 220 50% 15%;
+    --accent: 41 56% 51%;
+    --accent-foreground: 215 55% 13%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 217 90% 50%;
+    --border: 210 35% 90%;
+    --input: 210 35% 90%;
+    --ring: 213 69% 25%;
 
     --radius: 0.5rem;
 
-    --nav-bg: 220 30% 8%;
-    --nav-foreground: 220 10% 92%;
-    --nav-active: 217 90% 55%;
+    /* Zap Technologies Logo Brand Tokens */
+    --brand-navy: 213 69% 25%;        /* #143C6E — Logo Deep Navy */
+    --brand-navy-dark: 214 63% 11%;   /* #0B1B30 — Executive Dark Surface */
+    --brand-navy-mid: 210 62% 31%;    /* #1E5082 — Interactive Hover Navy */
+    --brand-steel: 206 31% 49%;       /* #5A82A0 — Logo Brushed Steel */
+    --brand-steel-light: 206 44% 95%; /* #EBF2F7 — Soft Steel Tint */
+    --brand-gold: 41 56% 51%;         /* #C89B3C — Logo Metallic Gold */
+    --brand-gold-dark: 39 62% 35%;    /* #916822 — AA Gold Text on Light */
+    --brand-gold-light: 45 73% 66%;   /* #E8C96B — AAA Gold Text on Dark Navy */
+    --brand-gold-soft: 43 68% 95%;    /* #FBF6E8 — Subtle Warm Gold Surface */
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --nav-bg: 214 63% 11%;
+    --nav-foreground: 210 33% 95%;
+    --nav-active: 213 69% 25%;
+
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215 40% 22%;
+    --sidebar-primary: 213 69% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 206 44% 95%;
+    --sidebar-accent-foreground: 213 69% 25%;
+    --sidebar-border: 210 35% 90%;
+    --sidebar-ring: 213 69% 25%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 214 63% 8%;
+    --foreground: 210 33% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 214 58% 11%;
+    --card-foreground: 210 33% 96%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 214 58% 11%;
+    --popover-foreground: 210 33% 96%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 45 73% 66%;
+    --primary-foreground: 214 63% 11%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 214 45% 16%;
+    --secondary-foreground: 210 33% 96%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 214 45% 16%;
+    --muted-foreground: 210 24% 68%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 41 56% 51%;
+    --accent-foreground: 214 63% 11%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 36%;
+    --destructive-foreground: 210 33% 96%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 214 38% 20%;
+    --input: 214 38% 20%;
+    --ring: 45 73% 66%;
+
+    --sidebar-background: 214 63% 9%;
+    --sidebar-foreground: 210 33% 92%;
+    --sidebar-primary: 45 73% 66%;
+    --sidebar-primary-foreground: 214 63% 11%;
+    --sidebar-accent: 214 45% 16%;
+    --sidebar-accent-foreground: 210 33% 96%;
+    --sidebar-border: 214 38% 20%;
+    --sidebar-ring: 45 73% 66%;
   }
 }
 
@@ -96,7 +110,15 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-brand-gold-soft selection:text-brand-navy;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
   }
 }
