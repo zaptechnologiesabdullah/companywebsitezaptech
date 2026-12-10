@@ -38,6 +38,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
+import { API_BASE_URL } from "@/lib/apiConfig";
 
 const usps = [
   {
@@ -175,7 +176,7 @@ const HireDeveloper = () => {
         project_link: formData.projectLink || null,
       };
 
-      const response = await fetch("http://localhost:8000/api/hire-requests", {
+      const response = await fetch(`${API_BASE_URL}/hire-requests`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

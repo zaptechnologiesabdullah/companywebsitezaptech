@@ -35,6 +35,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
+import { API_BASE_URL } from "@/lib/apiConfig";
 
 const contactInfo = [
   {
@@ -184,7 +185,7 @@ const Contact = () => {
         meta_data: buildMetaData(),
       };
 
-      const response = await fetch("http://localhost:8000/api/contact", {
+      const response = await fetch(`${API_BASE_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

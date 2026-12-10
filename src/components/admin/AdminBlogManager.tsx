@@ -778,7 +778,7 @@ const AdminBlogManager = () => {
                       type="url"
                       value={form.canonical_url}
                       onChange={(e) => setForm({ ...form, canonical_url: e.target.value })}
-                      placeholder="https://zaptechnologies.com/blog/..."
+                      placeholder="https://zaptechnologies.online/blog/..."
                     />
                   </div>
 

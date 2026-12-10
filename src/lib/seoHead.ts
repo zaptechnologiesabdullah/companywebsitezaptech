@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SITE_ORIGIN } from "./apiConfig";
 
 export interface SeoHeadConfig {
   title: string;
@@ -52,7 +53,8 @@ export function useSeoHead(config: SeoHeadConfig | null) {
       setMetaTag("name", "robots", config.robots);
     }
 
-    const canonicalUrl = config.canonical || window.location.href;
+    const canonicalUrl =
+      config.canonical || (typeof window !== "undefined" ? window.location.href : SITE_ORIGIN);
     setCanonicalLink(canonicalUrl);
 
     // Open Graph

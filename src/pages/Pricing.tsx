@@ -25,6 +25,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
+import { API_BASE_URL } from "@/lib/apiConfig";
 
 const fallbackWebPackages = [
   {
@@ -309,7 +310,7 @@ const Pricing = () => {
       if (data.projectLink) formData.append("project_link", data.projectLink);
       if (file) formData.append("attachment", file);
 
-      const response = await fetch("http://localhost:8000/api/pricing-quotes", {
+      const response = await fetch(`${API_BASE_URL}/pricing-quotes`, {
         method: "POST",
         headers: {
           Accept: "application/json",

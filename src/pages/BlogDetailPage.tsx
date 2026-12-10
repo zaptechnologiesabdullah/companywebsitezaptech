@@ -24,6 +24,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { fetchPublicBlogPostBySlug } from "@/lib/blogApi";
+import { SITE_ORIGIN } from "@/lib/apiConfig";
 import { useSeoHead } from "@/lib/seoHead";
 
 const FALLBACK_IMAGE =
@@ -189,7 +190,7 @@ const BlogDetailPage = () => {
     if (!post) return null;
 
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://zaptechnologies.com";
+      typeof window !== "undefined" ? window.location.origin : SITE_ORIGIN;
     const postUrl = post.canonical_url || `${origin}/blog/${post.slug}`;
     const imageUrl = post.og_image || post.featured_image || FALLBACK_IMAGE;
 

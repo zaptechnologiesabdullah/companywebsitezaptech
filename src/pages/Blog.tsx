@@ -18,6 +18,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { fetchPublicBlogPosts, type BlogPost } from "@/lib/blogApi";
+import { SITE_ORIGIN } from "@/lib/apiConfig";
 import { useSeoHead } from "@/lib/seoHead";
 
 const FALLBACK_IMAGE =
@@ -129,7 +130,7 @@ const Blog = () => {
 
   const seoConfig = useMemo(() => {
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://zaptechnologies.com";
+      typeof window !== "undefined" ? window.location.origin : SITE_ORIGIN;
     const blogUrl = `${origin}/blog`;
 
     return {

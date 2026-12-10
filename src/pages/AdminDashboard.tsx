@@ -6,6 +6,7 @@ import {
   Search, Bell, Menu, X, ChevronDown, Activity, Loader2, Briefcase, DollarSign, FileText
 } from "lucide-react";
 import AdminBlogManager from "@/components/admin/AdminBlogManager";
+import { API_BASE_URL, API_ORIGIN } from "@/lib/apiConfig";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
@@ -81,7 +82,7 @@ const AdminDashboard = () => {
 
   const fetchMessages = async (token: string) => {
     try {
-      const res = await fetch("http://localhost:8000/api/contacts", {
+      const res = await fetch(`${API_BASE_URL}/contacts`, {
         headers: {
           "Authorization": `Bearer ${token}`,
           "Accept": "application/json"
@@ -105,7 +106,7 @@ const AdminDashboard = () => {
 
   const fetchHireRequests = async (token: string) => {
     try {
-      const res = await fetch("http://localhost:8000/api/hire-requests", {
+      const res = await fetch(`${API_BASE_URL}/hire-requests`, {
         headers: {
           "Authorization": `Bearer ${token}`,
           "Accept": "application/json"
@@ -122,7 +123,7 @@ const AdminDashboard = () => {
 
   const fetchPricingQuotes = async (token: string) => {
     try {
-      const res = await fetch("http://localhost:8000/api/pricing-quotes", {
+      const res = await fetch(`${API_BASE_URL}/pricing-quotes`, {
         headers: {
           "Authorization": `Bearer ${token}`,
           "Accept": "application/json"
@@ -140,7 +141,7 @@ const AdminDashboard = () => {
   const handleLogout = async () => {
     const token = localStorage.getItem("admin_token");
     try {
-      await fetch("http://localhost:8000/api/logout", {
+      await fetch(`${API_BASE_URL}/logout`, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -157,7 +158,7 @@ const AdminDashboard = () => {
   const handleResolveMessage = async (id: number) => {
     const token = localStorage.getItem("admin_token");
     try {
-      const res = await fetch(`http://localhost:8000/api/contacts/${id}/resolve`, {
+      const res = await fetch(`${API_BASE_URL}/contacts/${id}/resolve`, {
         method: "PUT",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -185,7 +186,7 @@ const AdminDashboard = () => {
   const handleResolveHireRequest = async (id: number) => {
     const token = localStorage.getItem("admin_token");
     try {
-      const res = await fetch(`http://localhost:8000/api/hire-requests/${id}/resolve`, {
+      const res = await fetch(`${API_BASE_URL}/hire-requests/${id}/resolve`, {
         method: "PUT",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -211,7 +212,7 @@ const AdminDashboard = () => {
   const handleResolvePricingQuote = async (id: number) => {
     const token = localStorage.getItem("admin_token");
     try {
-      const res = await fetch(`http://localhost:8000/api/pricing-quotes/${id}/resolve`, {
+      const res = await fetch(`${API_BASE_URL}/pricing-quotes/${id}/resolve`, {
         method: "PUT",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -515,7 +516,7 @@ const AdminDashboard = () => {
             {msg.attachment && (
               <div className="mb-4">
                 <p className="text-xs text-muted-foreground mb-1">Attachment</p>
-                <a href={`http://localhost:8000/storage/${msg.attachment}`} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline font-medium break-all flex items-center">
+                <a href={`${API_ORIGIN}/storage/${msg.attachment}`} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline font-medium break-all flex items-center">
                   View Attachment
                 </a>
               </div>
