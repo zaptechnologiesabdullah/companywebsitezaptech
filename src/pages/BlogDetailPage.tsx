@@ -30,10 +30,46 @@ import { useSeoHead } from "@/lib/seoHead";
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80";
 
-/** Render inline **bold** and `code` cleanly without dangerouslySetInnerHTML */
+/** Render inline [links](url), **bold**, and `code` cleanly without dangerouslySetInnerHTML */
 function renderInline(text: string): ReactNode[] {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
   return tokens.map((token, idx) => {
+    const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, rawHref] = linkMatch;
+      const internalPath = rawHref.startsWith("/")
+        ? rawHref
+        : rawHref.startsWith("https://zaptechnologies.online/")
+          ? rawHref.replace("https://zaptechnologies.online", "")
+          : rawHref === "https://zaptechnologies.online"
+            ? "/"
+            : null;
+      if (internalPath) {
+        return (
+          <Link
+            key={idx}
+            to={internalPath}
+            className="text-brand-navy font-medium underline underline-offset-2 decoration-brand-gold/60 hover:text-brand-navy-mid hover:decoration-brand-gold transition-colors"
+          >
+            {label}
+          </Link>
+        );
+      }
+      if (/^https?:\/\//i.test(rawHref)) {
+        return (
+          <a
+            key={idx}
+            href={rawHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-navy font-medium underline underline-offset-2 decoration-brand-gold/60 hover:text-brand-navy-mid transition-colors"
+          >
+            {label}
+          </a>
+        );
+      }
+      return label;
+    }
     if (token.startsWith("**") && token.endsWith("**")) {
       return (
         <strong key={idx} className="font-semibold text-foreground">
@@ -254,6 +290,7 @@ const BlogDetailPage = () => {
     return {
       title: `${post.meta_title || post.title} | Zap Technologies`,
       description: post.meta_description || post.excerpt,
+      keywords: post.tags,
       canonical: postUrl,
       robots: "index, follow, max-image-preview:large, max-snippet:-1",
       ogType: "article" as const,

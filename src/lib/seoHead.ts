@@ -4,6 +4,7 @@ import { SITE_ORIGIN } from "./apiConfig";
 export interface SeoHeadConfig {
   title: string;
   description: string;
+  keywords?: string[] | string | null;
   canonical?: string;
   robots?: string;
   ogType?: "website" | "article";
@@ -49,6 +50,14 @@ export function useSeoHead(config: SeoHeadConfig | null) {
     document.title = config.title;
 
     setMetaTag("name", "description", config.description);
+    if (config.keywords) {
+      const kw = Array.isArray(config.keywords)
+        ? config.keywords.filter(Boolean).join(", ")
+        : config.keywords.trim();
+      if (kw) {
+        setMetaTag("name", "keywords", kw);
+      }
+    }
     if (config.robots) {
       setMetaTag("name", "robots", config.robots);
     }
@@ -120,6 +129,9 @@ export function useSeoHead(config: SeoHeadConfig | null) {
       }
       document.head
         .querySelectorAll('meta[property^="article:"][data-seo-managed="true"]')
+        .forEach((n) => n.remove());
+      document.head
+        .querySelectorAll('meta[name="keywords"][data-seo-managed="true"]')
         .forEach((n) => n.remove());
     };
   }, [config]);
