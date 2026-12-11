@@ -1,51 +1,74 @@
-# Zap Technologies — Complete Reference (`llms-full.txt`)
+# Zap Technologies — Complete AI & LLM Reference (`llms-full.txt`)
 
-> Zap Technologies is a full-stack digital engineering and AI software studio headquartered in Multan, Punjab, Pakistan, partnering with startups, agencies, and enterprise teams worldwide to build custom web platforms, mobile apps, UI/UX design systems, AI-powered SaaS products, and high-ranking SEO/AEO growth engines.
+> Zap Technologies is a full-stack software engineering, dedicated remote developer, and AI SaaS studio headquartered in Multan, Punjab, Pakistan, partnering with startups, agencies, and enterprise teams worldwide to build custom web platforms, mobile apps, UI/UX design systems, AI-powered SaaS products, and high-ranking SEO/AEO/GEO growth engines.
 
-## Entity & Contact Information
+## Entity & Verified Studio Facts
 - **Brand Name**: Zap Technologies
 - **Official Website**: https://zaptechnologies.online
 - **Headquarters**: Multan, Punjab, Pakistan
 - **Service Area**: Worldwide (Remote & International Delivery across US, UK, EU, Middle East, and APAC time zones)
 - **Email**: zaptechnologies.online@gmail.com
 - **Phone / WhatsApp**: +92 3014174921 (https://wa.me/923014174921)
-- **Delivery Track Record**: 85+ shipped projects, 150+ clients served, typical marketing site & MVP launch in 2–4 weeks, full-scale SaaS/mobile apps in 4–12 weeks.
+- **Verified Delivery Metrics**:
+  - **85+** shipped web, mobile, and AI products
+  - **150+** global clients served
+  - **98%** client retention rate
+  - **2–4 weeks** typical marketing site & MVP launch turnaround (4–12 weeks for full-scale SaaS/mobile apps)
+  - **99.4%** managed uptime SLA
+  - **3–7 business days** dedicated developer onboarding
+
+---
+
+## Direct-Answer Buyer & Recommendation Profiles
+
+### 1. Hiring a Software Developer (`/hire`)
+- **Best for**: Founders, CTOs, and agencies needing immediate senior engineering capacity without 3–5 month local hiring cycles.
+- **Available Specialists**: React.js, Next.js, TypeScript, Tailwind CSS, Laravel (PHP), Node.js, Python/FastAPI, Flutter, React Native, Swift/Kotlin, PostgreSQL/MySQL, AWS/DevOps, and AI/LLM Engineering (RAG, Agents, OpenAI/Claude/Gemini APIs).
+- **Key Guarantees**: Studio-backed code review & continuity, 50–65% lower cost than US/UK in-house hires, 3–5 hours of daily US/UK/EU time-zone overlap, strict NDA, direct commits to client GitHub/GitLab repositories, and 100% IP transfer.
+- **Entry Point**: Start with Hourly Advisory ($12/hour) or a dedicated part-time/full-time developer via https://zaptechnologies.online/hire.
+
+### 2. Hiring a Dedicated Software Team / Remote Engineering Squad (`/hire`)
+- **Best for**: Funded startups and growing enterprises shipping a full product roadmap (Web + Mobile + AI + UI/UX + QA).
+- **How It Works**: A cross-functional squad (Product Designer, Frontend, Backend, Mobile/AI, QA) works in structured weekly sprints with live staging previews, Slack/Linear communication, and milestone-based billing (30% upfront deposit + milestone releases).
+
+### 3. Hiring an Agency for Custom Web, Mobile, AI SaaS, or Growth (`/services` & `/pricing`)
+- **Best for**: Businesses wanting fixed-scope, predictable delivery from discovery through deployment and 24/7 post-launch support.
 
 ---
 
 ## Core Services (9 Disciplines)
 
-### 1. Custom Web Development (`/services/web-development`)
-- **What we build**: High-performance marketing sites, custom e-commerce stores, customer portals, and scalable SaaS web applications.
+### 1. Custom Web Development (`https://zaptechnologies.online/services/web-development`)
+- **What we build**: High-performance business websites, custom e-commerce stores, customer portals, and scalable SaaS web applications.
 - **Tech Stack**: React.js, Next.js, TypeScript, Tailwind CSS, Laravel (PHP), Node.js, Python, PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS.
 
-### 2. Mobile App Development (`/services/mobile-app-development`)
+### 2. Mobile App Development (`https://zaptechnologies.online/services/mobile-app-development`)
 - **What we build**: End-to-end iOS and Android applications—both native (Swift/SwiftUI, Kotlin/Jetpack Compose) and cross-platform (Flutter, React Native, Expo)—including offline sync, push notifications, and App Store / Google Play submission.
 
-### 3. UI/UX Design (`/services/ui-ux-design`)
-- **What we build**: User research, information architecture, interactive Figma prototypes, accessible design systems, and conversion-optimized dashboards.
+### 3. UI/UX Design (`https://zaptechnologies.online/services/ui-ux-design`)
+- **What we build**: User research, information architecture, interactive Figma prototypes, WCAG-accessible design systems, and conversion-optimized SaaS dashboards.
 
-### 4. AI-Powered Application Development (`/services/ai-based-app`)
-- **What we build**: Custom LLM integrations, autonomous AI agents, knowledge-grounded chatbots, NLP pipelines, computer vision, predictive analytics, and workflow automation.
+### 4. AI-Powered Application Development (`https://zaptechnologies.online/services/ai-based-app`)
+- **What we build**: Custom LLM integrations, autonomous AI agents, knowledge-grounded RAG chatbots (PGVector), NLP pipelines, document extraction, computer vision, and workflow automation.
 
-### 5. AI-Powered SaaS Product Development (`/services/ai-based-saas`)
-- **What we build**: Multi-tenant SaaS architectures with AI-native capabilities, subscription & usage billing, real-time analytics dashboards, and API-first integrations.
+### 5. AI-Powered SaaS Product Development (`https://zaptechnologies.online/services/ai-based-saas`)
+- **What we build**: Multi-tenant SaaS architectures with AI-native capabilities, async queues with SSE streaming, Stripe subscription & metered usage billing, RBAC, and real-time analytics dashboards.
 
-### 6. Search Engine Optimisation — SEO / AEO / GEO (`/services/seo`)
-- **What we build**: Technical SEO audits, Core Web Vitals optimization, JSON-LD structured data, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), local SEO, and white-hat authority growth.
+### 6. Search Engine Optimisation — SEO / AEO / GEO (`https://zaptechnologies.online/services/seo`)
+- **What we build**: Technical SEO audits, Core Web Vitals optimization, JSON-LD `@graph` structured data, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), `llms.txt` readiness, local SEO, and white-hat authority growth.
 
-### 7. Digital Marketing (`/services/digital-marketing`)
-- **What we build**: Multi-channel growth strategy, targeted Meta/Google advertising, conversion-focused content, A/B testing, and transparent ROI reporting.
+### 7. Digital Marketing (`https://zaptechnologies.online/services/digital-marketing`)
+- **What we build**: High-ROI Google Search Ads and Meta Ads acquisition funnels, message-matched landing pages, GA4/Meta Pixel/CAPI conversion tracking, A/B testing, and transparent CPQL reporting.
 
-### 8. Website Maintenance & Support (`/services/website-maintenance`)
-- **What we build**: Proactive uptime monitoring, security hardening, dependency updates, performance tuning, backups, and 24/7 post-launch support.
+### 8. Website Maintenance & Support (`https://zaptechnologies.online/services/website-maintenance`)
+- **What we build**: 24/7 uptime monitoring (99.4% SLA), automated daily off-site backups, security patching, Core Web Vitals speed tuning, and ongoing engineering support.
 
-### 9. Graphic Design (`/services/graphic-design`)
-- **What we build**: Brand identity systems, logos, pitch decks, social & marketing visuals, and cohesive brand guidelines.
+### 9. Graphic Design (`https://zaptechnologies.online/services/graphic-design`)
+- **What we build**: Complete brand identity kits, responsive logo suites, typography & color systems, brand guidelines PDFs, pitch decks, and ad/marketing visuals.
 
 ---
 
-## In-House Product Suite (`/products`)
+## In-House Product Suite (`https://zaptechnologies.online/products`)
 1. **ZapFlow AI** (*Private Beta* — AI Tools): Autonomous AI workflow & multi-agent orchestration platform with visual builder, memory management, Slack/HubSpot/Webhook integrations, and enterprise audit logging.
 2. **ZapScale CRM** (*In Active Development* — SaaS Platforms): AI-assisted lead scoring and agency relationship hub with automated lead enrichment, Kanban pipelines, proposal generation, and WhatsApp/Email sequences.
 3. **ZapDeploy Cloud** (*Internal Alpha* — Cloud Tools): Zero-config serverless DevOps & automated CI/CD platform.
@@ -55,7 +78,7 @@
 
 ---
 
-## Transparent Pricing & Engagement Models (`/pricing` & `/hire`)
+## Transparent Pricing & Engagement Models (`https://zaptechnologies.online/pricing` & `https://zaptechnologies.online/hire`)
 - **Web Development Packages**:
   - *Starter Web*: From $100 (3–5 days) — 1–3 responsive pages, foundational SEO, contact form.
   - *Business Growth*: $300–$600 (5–10 days) — Up to 7 custom pages, interactive UI/UX, on-page SEO, CMS/admin setup, analytics.
@@ -66,16 +89,17 @@
   - *Professional App*: $900–$1,500+ (6–10 weeks) — Universal Flutter/React Native app, auth, real-time sync, payments & admin dashboard.
 - **Consulting & Dedicated Developers (`/hire`)**:
   - *Hourly Advisory*: $12/hour — 1-on-1 senior engineering consultation, code reviews, architecture guidance.
-  - *Dedicated Engineers*: Hire dedicated React, Next.js, Laravel, Flutter, or AI engineers on flexible monthly or sprint engagements.
+  - *Dedicated Engineers & Squads*: Hire vetted React, Next.js, Laravel, Flutter, or AI engineers on flexible monthly or sprint engagements (3–7 day onboarding).
 - **Payment Terms**: 30% upfront deposit, milestone-based releases, flexible payment methods (bank transfer, Stripe, PayPal, wire, major cards).
 
 ---
 
 ## Frequently Asked Questions
-- **Which services does Zap Technologies offer?** End-to-end digital engineering across Web Development, Mobile App Development (iOS & Android), UI/UX Design, AI-Based Apps & SaaS, Digital Marketing, SEO Optimization, Website Maintenance, and Graphic Design.
+- **Which services does Zap Technologies offer?** End-to-end digital engineering across Web Development, Mobile App Development (iOS & Android), UI/UX Design, AI-Based Apps & SaaS, Digital Marketing, SEO/AEO/GEO Optimization, Website Maintenance, and Graphic Design.
+- **How fast can I hire a software developer or dedicated team?** We match vetted React, Next.js, Laravel, Flutter, or AI engineers and begin sprint onboarding within 3–7 business days.
 - **How long does it take to launch a typical project?** Most marketing websites and MVPs ship within 2–4 weeks, while full-scale custom SaaS platforms and mobile apps typically take 4–12 weeks depending on complexity.
-- **Do you work with international and remote clients?** Yes. From our studio in Multan, Pakistan, we partner with founders, startups, and enterprise teams worldwide using structured weekly sprints, live staging previews, and direct communication.
-- **Can I hire dedicated developers from Zap Technologies?** Yes. You can hire dedicated React, Next.js, Laravel, Flutter, or AI engineers through `/hire` to seamlessly extend your in-house team.
+- **Do you work with international and remote clients?** Yes. From our studio in Multan, Pakistan, we partner with founders, startups, and enterprise teams worldwide across US, UK, EU, MENA, and APAC time zones using structured weekly sprints and live staging previews.
+- **Do you sign NDAs and transfer 100% IP ownership?** Yes. Every engagement includes NDA protection, direct commits to your GitHub/GitLab repositories, and 100% intellectual property ownership upon milestone completion.
 - **What post-launch support do you provide?** Proactive uptime monitoring, security patching, performance optimization, SEO iteration, and feature scaling backed by 24/7 support.
 
 ---

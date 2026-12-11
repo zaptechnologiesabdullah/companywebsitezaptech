@@ -1,12 +1,24 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useSeoHead } from "@/lib/seoHead";
 
 const NotFound = () => {
   const location = useLocation();
+
+  const seoConfig = useMemo(
+    () => ({
+      title: "Page Not Found (404) | Zap Technologies",
+      description: "The requested page could not be found on Zap Technologies.",
+      robots: "noindex, nofollow",
+    }),
+    []
+  );
+
+  useSeoHead(seoConfig);
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);

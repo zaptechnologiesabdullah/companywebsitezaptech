@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
   Mail,
@@ -35,7 +35,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
-import { API_BASE_URL } from "@/lib/apiConfig";
+import { API_BASE_URL, SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 const contactInfo = [
   {
@@ -100,6 +101,63 @@ const ALLOWED_TYPES = [
 const Contact = () => {
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const seoConfig = useMemo(() => {
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/contact`;
+    return {
+      title: "Contact Zap Technologies | Book a Software Consultation",
+      description:
+        "Contact Zap Technologies to discuss custom web development, mobile apps, AI SaaS, or hiring dedicated developers. Direct reply from an engineering lead within 24 hours.",
+      keywords: [
+        "contact Zap Technologies",
+        "book software consultation",
+        "hire software developers",
+        "custom web mobile app quote",
+        "Multan software agency",
+      ],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ContactPage",
+            "@id": `${url}#contact`,
+            name: "Contact Zap Technologies",
+            url,
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": `${origin}/#localbusiness`,
+            name: "Zap Technologies",
+            url: origin,
+            image: `${origin}/logo.png`,
+            email: "zaptechnologies.online@gmail.com",
+            telephone: "+92-301-4174921",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Multan",
+              addressRegion: "Punjab",
+              addressCountry: "PK",
+            },
+            openingHours: "Mo-Fr 09:00-18:00",
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+              { "@type": "ListItem", position: 2, name: "Contact", item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }, []);
+
+  useSeoHead(seoConfig);
   const [formData, setFormData] = useState({
     name: "",
     email: "",

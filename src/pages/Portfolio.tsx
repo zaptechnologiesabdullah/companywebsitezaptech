@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -8,11 +8,65 @@ import ProjectModal from "@/components/portfolio/ProjectModal";
 import Header from "@/components/Header";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import { SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<Category>("All");
+
+  const seoConfig = useMemo(() => {
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/portfolio`;
+    return {
+      title: "Software Portfolio & Client Case Studies | Zap Technologies",
+      description:
+        "Browse 85+ delivered web platforms, mobile apps, SaaS products, and AI automation systems built by Zap Technologies for startups and enterprises worldwide.",
+      keywords: [
+        "software development portfolio",
+        "web app case studies",
+        "mobile app portfolio",
+        "AI SaaS case studies",
+        "Zap Technologies projects",
+      ],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": `${url}#collection`,
+            name: "Zap Technologies Portfolio & Case Studies",
+            description:
+              "Delivered web platforms, mobile applications, and AI systems by Zap Technologies.",
+            url,
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: projects.map((p, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: p.title,
+                description: p.description,
+              })),
+            },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+              { "@type": "ListItem", position: 2, name: "Portfolio", item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }, []);
+
+  useSeoHead(seoConfig);
 
   const filteredProjects =
     activeCategory === "All"

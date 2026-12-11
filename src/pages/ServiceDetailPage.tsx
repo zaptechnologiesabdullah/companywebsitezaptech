@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -18,6 +18,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { servicePages } from "@/data/serviceDetailData";
+import { SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 const processSteps = [
   {
@@ -46,6 +48,67 @@ const ServiceDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = servicePages.find((s) => s.slug === slug);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const seoConfig = useMemo(() => {
+    if (!service) return null;
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/services/${service.slug}`;
+    const techKeywords = service.technologies.flatMap((t) => t.items).slice(0, 8);
+    const graph: Record<string, unknown>[] = [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.heroIntro,
+        url,
+        provider: {
+          "@type": "Organization",
+          name: "Zap Technologies",
+          url: origin,
+        },
+        areaServed: "Worldwide",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${origin}/services` },
+          { "@type": "ListItem", position: 3, name: service.title, item: url },
+        ],
+      },
+    ];
+
+    if (service.faqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      });
+    }
+
+    return {
+      title: `${service.seoTitle} | Zap Technologies`,
+      description: service.heroIntro,
+      keywords: [service.title, "Zap Technologies", ...techKeywords],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": graph,
+      },
+    };
+  }, [service]);
+
+  useSeoHead(seoConfig);
 
   if (!service) return <Navigate to="/services" replace />;
 

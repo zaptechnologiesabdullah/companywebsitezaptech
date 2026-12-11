@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { testimonials as sharedTestimonials } from "@/data/clientData";
 import { motion } from "framer-motion";
@@ -34,11 +34,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
-import { API_BASE_URL } from "@/lib/apiConfig";
+import { API_BASE_URL, SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 const usps = [
   {
@@ -140,9 +147,136 @@ const pricingModels = [
 
 const hireTestimonials = sharedTestimonials;
 
+const hireFaqs = [
+  {
+    q: "How fast can I hire a software developer from Zap Technologies?",
+    a: "We deliver vetted developer profiles matched to your tech stack within 24 hours, and your engineer or team can begin shipping production code within 48 hours of kickoff.",
+  },
+  {
+    q: "What does a dedicated software developer or team cost?",
+    a: "Hourly dedicated developers start from $12/hr, full-time dedicated developers start from $400/month, and fixed-scope MVP builds start from $100. Multi-role dedicated software teams are priced transparently based on squad size and seniority.",
+  },
+  {
+    q: "Can I hire React, Laravel, Flutter, or AI engineers?",
+    a: "Yes. You can hire individual specialists or cross-functional squads covering React, Next.js, TypeScript, Laravel, Node.js, Python, Flutter, React Native, Swift, UI/UX design, QA testing, and LLM/AI integrations.",
+  },
+  {
+    q: "Do you sign NDAs and transfer 100% intellectual property (IP)?",
+    a: "Yes. We sign mutual NDAs before reviewing proprietary specifications, commit all code directly to your GitHub/GitLab repositories, and transfer 100% source code and IP ownership to you.",
+  },
+  {
+    q: "How do remote developers collaborate with our internal team?",
+    a: "Our engineers join your Slack, Jira, Linear, or GitHub workflow directly with overlapping sprint hours, daily async updates, pull-request reviews, and live staging previews.",
+  },
+];
+
+const teamComparisonRows = [
+  {
+    dimension: "Best For",
+    individual: "Augmenting an existing team, feature sprints, or targeted stack expertise",
+    team: "End-to-end MVPs, SaaS products, mobile apps, or scaling parallel workstreams",
+  },
+  {
+    dimension: "Composition",
+    individual: "1 senior full-stack, frontend, backend, mobile, or AI engineer",
+    team: "Tech lead + full-stack/mobile engineers + UI/UX designer + QA tester",
+  },
+  {
+    dimension: "Onboarding Speed",
+    individual: "Matched in 24 hours; live in your repo within 48 hours",
+    team: "Full squad assembled and sprint-ready within 3–5 business days",
+  },
+  {
+    dimension: "Starting Rates",
+    individual: "From $12/hr (hourly) or $400/mo (full-time dedicated)",
+    team: "Custom monthly squad retainer or fixed-price milestone delivery",
+  },
+  {
+    dimension: "IP & Security",
+    individual: "Mutual NDA, direct commits to your repo, 100% IP ownership",
+    team: "Mutual NDA, CI/CD + QA ownership, 100% IP & infrastructure ownership",
+  },
+];
+
 const HireDeveloper = () => {
   const { toast } = useToast();
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  const seoConfig = useMemo(() => {
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/hire`;
+    return {
+      title: "Hire a Software Developer | Hire a Dedicated Software Team — Zap Technologies",
+      description:
+        "Hire vetted software developers or a dedicated remote software team within 48 hours. Senior React, Next.js, Laravel, Node.js, Flutter, and AI engineers from $12/hr or $400/mo with NDA & 100% IP ownership.",
+      keywords: [
+        "hire a software developer",
+        "hire a software team",
+        "hire dedicated developers",
+        "remote engineering team",
+        "hire React Laravel Flutter AI developer",
+        "dedicated software engineers Pakistan",
+      ],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: "Hire a Software Developer & Dedicated Software Teams",
+            serviceType: "Software Engineering Staff Augmentation & Dedicated Teams",
+            description:
+              "Hire pre-vetted full-stack, frontend, backend, Flutter mobile, UI/UX, and AI engineers individually or as a dedicated software team ready in 48 hours.",
+            url,
+            provider: {
+              "@type": "Organization",
+              name: "Zap Technologies",
+              url: origin,
+            },
+            areaServed: "Worldwide",
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Developer Hiring & Dedicated Team Models",
+              itemListElement: pricingModels.map((m) => ({
+                "@type": "Offer",
+                name: m.title,
+                description: m.desc,
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  priceCurrency: "USD",
+                  description: m.price,
+                },
+              })),
+            },
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: hireFaqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.a,
+              },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+              { "@type": "ListItem", position: 2, name: "Hire a Developer", item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }, []);
+
+  useSeoHead(seoConfig);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -232,11 +366,11 @@ const HireDeveloper = () => {
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-white">
-            Hire Vetted Developers Ready to Ship Within 48 Hours
+            Hire a Software Developer or Dedicated Engineering Team in 48 Hours
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
-            Extend your engineering capacity with experienced full-stack, mobile, UI/UX, and AI developers—without lengthy recruiting overhead.
+            Extend your engineering capacity with vetted senior React, Next.js, Laravel, Node.js, Flutter, UI/UX, and AI developers—individually or as a full remote software team.
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
@@ -256,6 +390,23 @@ const HireDeveloper = () => {
             >
               <RouterLink to="/portfolio">Explore Our Portfolio</RouterLink>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Answer-First Quick Summary (AEO / GEO) */}
+      <section className="py-12 md:py-16 bg-background border-b border-border">
+        <div className="container px-4 mx-auto max-w-5xl">
+          <div className="rounded-2xl bg-brand-gold-soft border border-brand-gold/35 border-l-4 border-l-brand-gold p-6 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-gold-dark mb-2">
+              Quick Summary — Hiring Developers at Zap Technologies
+            </p>
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground mb-2.5">
+              How to Hire a Software Developer or Dedicated Team
+            </h2>
+            <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+              Zap Technologies lets startups and enterprises hire pre-vetted full-stack, React, Next.js, Laravel, Node.js, Flutter, and AI engineers within 48 hours. Engage an individual developer starting from $12/hr or $400/month, or assemble a cross-functional dedicated software team with a tech lead, UI/UX designer, and QA engineer—all under mutual NDA with 100% IP ownership.
+            </p>
           </div>
         </div>
       </section>
@@ -429,6 +580,52 @@ const HireDeveloper = () => {
                 </Button>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Individual Developer vs. Dedicated Software Team Comparison */}
+      <section className="py-16 md:py-24 bg-secondary border-b border-border">
+        <div className="container px-4 mx-auto max-w-5xl">
+          <div className="text-center mb-12 max-w-2xl mx-auto">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
+              Choose Your Structure
+            </span>
+            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              Individual Developer vs. Dedicated Software Team
+            </h2>
+            <p className="text-muted-foreground mt-3 text-base">
+              Compare hiring a single specialist against a full cross-functional product squad.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-border bg-background">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-brand-navy-dark text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th className="px-6 py-4 font-semibold">Criteria</th>
+                  <th className="px-6 py-4 font-semibold">Individual Software Developer</th>
+                  <th className="px-6 py-4 font-semibold text-brand-gold-light">
+                    Dedicated Software Team
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {teamComparisonRows.map((row) => (
+                  <tr key={row.dimension} className="hover:bg-secondary/40 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-foreground whitespace-nowrap">
+                      {row.dimension}
+                    </td>
+                    <td className="px-6 py-4 text-muted-foreground leading-relaxed">
+                      {row.individual}
+                    </td>
+                    <td className="px-6 py-4 text-foreground leading-relaxed font-medium">
+                      {row.team}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -750,6 +947,37 @@ const HireDeveloper = () => {
               <Send className="ml-2 h-4 w-4" />
             </Button>
           </form>
+        </div>
+      </section>
+
+      {/* Buyer FAQ Accordion */}
+      <section className="py-16 md:py-24 bg-secondary border-t border-border">
+        <div className="container px-4 mx-auto max-w-3xl">
+          <div className="text-center mb-12">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
+              Hiring FAQs
+            </span>
+            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+              Frequently Asked Questions About Hiring Developers
+            </h2>
+          </div>
+
+          <Accordion type="single" collapsible className="space-y-3">
+            {hireFaqs.map((faq, i) => (
+              <AccordionItem
+                key={i}
+                value={`hire-faq-${i}`}
+                className="bg-background border border-border rounded-xl px-6 py-1 data-[state=open]:border-brand-navy/40 transition-colors"
+              >
+                <AccordionTrigger className="text-left text-sm sm:text-base font-bold text-foreground hover:text-brand-navy hover:no-underline gap-3 py-4">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground text-sm sm:text-base leading-relaxed pb-4 pt-1">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 

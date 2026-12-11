@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useMutation } from "@tanstack/react-query";
@@ -25,7 +25,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
-import { API_BASE_URL } from "@/lib/apiConfig";
+import { API_BASE_URL, SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 const fallbackWebPackages = [
   {
@@ -256,6 +257,70 @@ const PricingCard = ({ pkg, index }: { pkg: PkgDisplay; index: number }) => (
 const Pricing = () => {
   const { toast } = useToast();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const seoConfig = useMemo(() => {
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/pricing`;
+    const allPkgs = [
+      ...fallbackWebPackages,
+      ...fallbackMobilePackages,
+      ...fallbackConsultingPackages,
+    ];
+    return {
+      title: "Software Development Pricing & Packages | Zap Technologies",
+      description:
+        "Transparent web development, mobile app, and technical consulting packages starting from $100 or $12/hr. Milestone-based billing with zero hidden fees.",
+      keywords: [
+        "software development pricing",
+        "web development packages",
+        "mobile app development cost",
+        "hire developer hourly rate",
+        "Zap Technologies pricing",
+      ],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "OfferCatalog",
+            "@id": `${url}#catalog`,
+            name: "Zap Technologies Software & Consulting Packages",
+            url,
+            itemListElement: allPkgs.map((p) => ({
+              "@type": "Offer",
+              name: p.name,
+              description: p.description,
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                priceCurrency: "USD",
+                description: p.price,
+              },
+            })),
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+              { "@type": "ListItem", position: 2, name: "Pricing", item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }, []);
+
+  useSeoHead(seoConfig);
   const [form, setForm] = useState({
     name: "",
     email: "",

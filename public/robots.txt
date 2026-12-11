@@ -1,6 +1,7 @@
-# Zap Technologies — Search & AI Crawler Directives
+# Zap Technologies — Search Engine & AI / LLM Crawler Directives
 # https://zaptechnologies.online
 
+# Traditional Search Engines
 User-agent: Googlebot
 Allow: /
 Disallow: /admin/
@@ -9,6 +10,7 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin/
 
+# OpenAI / ChatGPT
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
@@ -21,28 +23,67 @@ User-agent: GPTBot
 Allow: /
 Disallow: /admin/
 
-User-agent: PerplexityBot
-Allow: /
-Disallow: /admin/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /admin/
-
+# Google Gemini / AI Overviews
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
 
+# xAI / Grok
+User-agent: Grok
+Allow: /
+Disallow: /admin/
+
+User-agent: xAI-Bot
+Allow: /
+Disallow: /admin/
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Anthropic-AI
+Allow: /
+Disallow: /admin/
+
+# Apple, Meta, Amazon, DuckDuckGo, You.com & Common Crawl
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin/
 
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+
+# Social Preview Scrapers
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
+# Default Policy
 User-agent: *
 Allow: /
 Disallow: /admin/

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -26,6 +26,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
+import { SITE_ORIGIN } from "@/lib/apiConfig";
+import { useSeoHead } from "@/lib/seoHead";
 
 interface Product {
   id: string;
@@ -204,6 +206,63 @@ const Products = () => {
   const [waitlistName, setWaitlistName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeModalProduct, setActiveModalProduct] = useState<Product | null>(null);
+
+  const seoConfig = useMemo(() => {
+    const origin = SITE_ORIGIN;
+    const url = `${origin}/products`;
+    return {
+      title: "AI Software & SaaS Products Ecosystem | Zap Technologies",
+      description:
+        "Explore Zap Technologies' upcoming SaaS and AI product suite: ZapFlow AI, ZapScale CRM, ZapDeploy Cloud, ZapAnalytics Pro, ZapDesk AI Support, and ZapCommerce Core.",
+      keywords: [
+        "Zap Technologies products",
+        "ZapFlow AI",
+        "AI workflow orchestration",
+        "agency CRM SaaS",
+        "serverless DevOps platform",
+        "privacy-first web analytics",
+      ],
+      canonical: url,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1",
+      ogType: "website" as const,
+      ogImage: `${origin}/logo.png`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ItemList",
+            "@id": `${url}#products`,
+            name: "Zap Technologies Software & SaaS Products",
+            itemListElement: PRODUCTS.map((p, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "SoftwareApplication",
+                name: p.name,
+                applicationCategory: p.category,
+                operatingSystem: "Web, Cloud",
+                description: p.description,
+                creator: {
+                  "@type": "Organization",
+                  name: "Zap Technologies",
+                  url: origin,
+                },
+              },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+              { "@type": "ListItem", position: 2, name: "Products", item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }, []);
+
+  useSeoHead(seoConfig);
 
   const filteredProducts =
     selectedCategory === "All Products"
