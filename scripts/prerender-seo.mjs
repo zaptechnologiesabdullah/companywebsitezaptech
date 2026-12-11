@@ -100,7 +100,7 @@ function faqNode(faqs) {
 }
 
 function renderNavAndFooter(bodyHtml) {
-  return `<div data-prerender="seo-snapshot">
+  return `<noscript data-prerender="seo-snapshot">
   <header>
     <nav aria-label="Primary Navigation">
       <a href="/">Zap Technologies</a>
@@ -127,7 +127,7 @@ ${bodyHtml}
       <a href="/llms.txt">LLMs.txt</a>
     </nav>
   </footer>
-</div>`;
+</noscript>`;
 }
 
 function renderFaqSection(faqs) {
@@ -678,9 +678,9 @@ function buildRoutes(blogPosts) {
   // 1. Home (/)
   routes.push({
     route: "/",
-    title: "Zap Technologies | Custom Web, Mobile, AI Software & Dedicated Developers",
+    title: "Zap Technologies | Software House in Multan — Web, App & AI",
     description:
-      "Zap Technologies builds custom web platforms, iOS & Android mobile apps, AI-powered SaaS products, UI/UX design systems, SEO/AEO/GEO growth engines, and provides dedicated remote software developers worldwide.",
+      "Zap Technologies is a software house in Multan, Pakistan building custom web, mobile, AI SaaS, SEO/AEO/GEO solutions, and dedicated remote developer teams.",
     keywords:
       "Zap Technologies, custom software development, hire a software developer, hire a software team, web development, mobile app development, AI SaaS development, SEO AEO GEO",
     ogType: "website",
@@ -1307,11 +1307,13 @@ function applySeoToTemplate(templateHtml, cfg) {
     `<script type="application/ld+json">${ldJson}</script>`
   );
 
-  // Inject crawlable semantic HTML inside <div id="root">...</div>
-  const semanticRoot = renderNavAndFooter(cfg.bodyHtml);
+  // Keep <div id="root"></div> completely empty to prevent any unstyled flash in JS browsers,
+  // and place the semantic crawlable snapshot inside <noscript> right after it for non-JS crawlers.
+  const semanticNoscript = renderNavAndFooter(cfg.bodyHtml);
+  html = html.replace(/<noscript\s+data-prerender="seo-snapshot">[\s\S]*?<\/noscript>/i, "");
   html = html.replace(
     /<div id="root">[\s\S]*?<\/div>/i,
-    `<div id="root">${semanticRoot}</div>`
+    `<div id="root"></div>\n    ${semanticNoscript}`
   );
 
   return html;
