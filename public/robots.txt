@@ -76,7 +76,10 @@ User-agent: CCBot
 Allow: /
 Disallow: /admin/
 
-# Social Preview Scrapers
+# Social Preview & Verification Bots
+User-agent: TechBehemoths-VerificationBot
+Allow: /
+
 User-agent: Twitterbot
 Allow: /
 

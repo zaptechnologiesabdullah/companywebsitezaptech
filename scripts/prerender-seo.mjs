@@ -26,6 +26,9 @@ const ORGANIZATION_NODE = {
     addressCountry: "PK",
   },
   areaServed: "Worldwide",
+  sameAs: [
+    "https://techbehemoths.com/company/zap-technologies-studio",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+92-301-4174921",
@@ -127,6 +130,7 @@ ${bodyHtml}
       <a href="/cookie-policy">Cookie Policy</a>
       <a href="/llms.txt">LLMs.txt</a>
     </nav>
+    <a href="https://techbehemoths.com/company/zap-technologies-studio" target="_blank" rel="noopener" data-techbehemoths-verification><img src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg" alt="TechBehemoths Verification" /></a>
   </footer>
 </noscript>`;
 }

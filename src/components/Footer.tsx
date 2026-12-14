@@ -84,6 +84,22 @@ const Footer = () => {
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </div>
+            <div className="pt-2">
+              <a
+                href="https://techbehemoths.com/company/zap-technologies-studio"
+                target="_blank"
+                rel="noopener"
+                data-techbehemoths-verification
+                className="inline-block opacity-90 hover:opacity-100 transition-opacity"
+              >
+                <img
+                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                  alt="TechBehemoths Verification"
+                  className="h-8 w-auto"
+                  loading="lazy"
+                />
+              </a>
+            </div>
           </div>
 
           {/* Company & Navigation */}
