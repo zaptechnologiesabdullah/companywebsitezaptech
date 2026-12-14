@@ -11,7 +11,8 @@ const fallbackNavItems = [
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Hire Developers", href: "/hire" },
+  { label: "Mentorship", href: "/mentorship" },
+  { label: "Hire Team", href: "/hire" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -39,10 +40,18 @@ const Header = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-  const navItems =
+  const baseNavItems =
     dbLinks.length > 0
       ? dbLinks.map((l) => ({ label: l.name, href: l.url, target: l.target || "_self" }))
       : fallbackNavItems.map((l) => ({ ...l, target: "_self" }));
+
+  const navItems = baseNavItems.some((item) => item.href === "/mentorship")
+    ? baseNavItems
+    : [
+        ...baseNavItems.slice(0, Math.min(4, baseNavItems.length)),
+        { label: "Mentorship", href: "/mentorship", target: "_self" },
+        ...baseNavItems.slice(Math.min(4, baseNavItems.length)),
+      ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -96,10 +105,10 @@ const Header = () => {
           </Link>
 
           {/* Centered Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navItems.map((item) => {
               const active = isActive(item.href);
-              const classes = `relative px-3 xl:px-3.5 py-2 text-sm transition-colors ${
+              const classes = `relative px-2.5 xl:px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                 active
                   ? "text-brand-navy font-semibold"
                   : "text-muted-foreground font-medium hover:text-foreground"

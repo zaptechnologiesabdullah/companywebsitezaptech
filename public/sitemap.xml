@@ -32,6 +32,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://zaptechnologies.online/mentorship</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://zaptechnologies.online/pricing</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>

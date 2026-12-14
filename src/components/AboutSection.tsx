@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { SearchCheck, PenLine, Rocket, ArrowRight, CheckCircle2 } from "lucide-react";
+import { SearchCheck, PenLine, Rocket, ArrowRight, CheckCircle2, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import teamAbdullah from "@/assets/team-abdullah.png";
@@ -143,6 +143,37 @@ const AboutSection = () => {
               </Button>
             </div>
           </div>
+        </div>
+
+        {/* Tasteful 1-on-1 Mentorship Callout Strip */}
+        <div className="mt-14 rounded-2xl border border-border bg-brand-navy-dark text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-navy border border-white/15 text-brand-gold-light mt-0.5">
+              <GraduationCap className="h-5 w-5" />
+            </div>
+            <div>
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-light mb-1.5">
+                1-on-1 Mentorship Program
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                Learn directly from senior Zap Technologies engineers
+              </h3>
+              <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Get honest, practical reviews of your real work, spot what is holding you back, and build expert-level skills across Web, Mobile, AI, UI/UX, and SEO. Application-based.
+              </p>
+            </div>
+          </div>
+
+          <Button
+            size="lg"
+            className="rounded-md px-6 h-11 text-sm font-semibold bg-brand-gold hover:bg-brand-gold-light text-brand-navy-dark shrink-0 gap-2 group"
+            asChild
+          >
+            <Link to="/mentorship">
+              <span>Explore Mentorship</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

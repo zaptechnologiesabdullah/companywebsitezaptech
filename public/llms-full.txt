@@ -94,6 +94,25 @@
 
 ---
 
+## Zap Technologies 1-on-1 Mentorship Program (`https://zaptechnologies.online/mentorship`)
+- **What it is**: Direct one-on-one access to Abdullah Munaim (Founder & CEO) and senior Zap Technologies engineers who review your real projects, code, designs, or campaigns, point out what you are doing wrong, and guide you to expert level.
+- **Formats**: Online (worldwide), In-Person in Multan, Pakistan, or Hybrid.
+- **Levels**: Beginner, Intermediate, and Advanced learners, students, junior engineers, and freelancers.
+- **Admission & Fees**: Application-based — fees, schedule, and mentor matching are shared after a short screening call.
+- **10 Open Mentorship Tracks**:
+  1. **Full-Stack Web Development** (`full-stack-web-development`): React, Next.js, Laravel.
+  2. **Mobile App Development** (`mobile-app-development`): Flutter, React Native.
+  3. **UI/UX & Product Design** (`ui-ux-design`): Research, wireframing, Figma design systems, conversion UX.
+  4. **AI Automation & Workflow Agents** (`ai-automation`): n8n, Zapier/Make, LLM agents.
+  5. **AI App & SaaS Engineering** (`ai-app-saas-engineering`): LLMs, RAG, multi-tenant SaaS architecture.
+  6. **SEO, AEO & GEO** (`seo-aeo-geo`): Google search and AI answer-engine visibility.
+  7. **Performance Digital Marketing** (`digital-marketing`): Meta & Google Ads acquisition and conversion tracking.
+  8. **Graphic & Brand Identity Design** (`graphic-brand-design`): Brand systems, logos, and marketing visuals.
+  9. **Freelancing & Service-Business Skills** (`freelancing-service-business`): Client acquisition, proposals, and delivery.
+  10. **Career & Job Readiness** (`career-job-readiness`): Portfolio, CV, and technical interview preparation.
+
+---
+
 ## Frequently Asked Questions
 - **Which services does Zap Technologies offer?** End-to-end digital engineering across Web Development, Mobile App Development (iOS & Android), UI/UX Design, AI-Based Apps & SaaS, Digital Marketing, SEO/AEO/GEO Optimization, Website Maintenance, and Graphic Design.
 - **How fast can I hire a software developer or dedicated team?** We match vetted React, Next.js, Laravel, Flutter, or AI engineers and begin sprint onboarding within 3–7 business days.

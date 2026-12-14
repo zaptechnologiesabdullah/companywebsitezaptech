@@ -9,6 +9,7 @@ const fallbackQuickLinks = [
   { label: "Services", href: "/services" },
   { label: "Our Products", href: "/products" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Mentorship", href: "/mentorship" },
   { label: "Pricing", href: "/pricing" },
   { label: "Hire Developers", href: "/hire" },
   { label: "About Us", href: "/about" },
@@ -53,10 +54,14 @@ const Footer = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-  const quickLinks =
+  const baseQuickLinks =
     dbFooterLinks.length > 0
       ? dbFooterLinks.map((l) => ({ label: l.name, href: l.url }))
       : fallbackQuickLinks;
+
+  const quickLinks = baseQuickLinks.some((link) => link.href === "/mentorship")
+    ? baseQuickLinks
+    : [...baseQuickLinks, { label: "Mentorship", href: "/mentorship" }];
 
   return (
     <footer className="bg-brand-navy-dark text-slate-300 border-t border-white/10">

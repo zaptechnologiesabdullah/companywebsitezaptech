@@ -105,6 +105,7 @@ function renderNavAndFooter(bodyHtml) {
     <nav aria-label="Primary Navigation">
       <a href="/">Zap Technologies</a>
       <a href="/hire">Hire Developers</a>
+      <a href="/mentorship">Mentorship</a>
       <a href="/services">Services</a>
       <a href="/products">Products</a>
       <a href="/portfolio">Portfolio</a>
@@ -765,6 +766,89 @@ ${renderFaqSection(HOME_FAQS)}`,
       <p><a href="/contact">Request Vetted Developer Profiles</a> | <a href="/pricing">View Pricing</a> | <a href="/blog/hire-dedicated-developers-pakistan-remote-engineering-guide">Read Our 2026 Remote Hiring Guide</a></p>
     </section>
 ${renderFaqSection(HIRE_FAQS)}`,
+  });
+
+  // 2b. Mentorship Program (/mentorship)
+  const mentorshipPrograms = [
+    { slug: "full-stack-web-development", title: "Full-Stack Web Development (React, Next.js, Laravel)" },
+    { slug: "mobile-app-development", title: "Mobile App Development (Flutter, React Native)" },
+    { slug: "ui-ux-design", title: "UI/UX & Product Design" },
+    { slug: "ai-automation", title: "AI Automation & Workflow Agents (n8n, Zapier/Make, LLM agents)" },
+    { slug: "ai-app-saas-engineering", title: "AI App & SaaS Engineering (LLMs, RAG, multi-tenant SaaS)" },
+    { slug: "seo-aeo-geo", title: "SEO, AEO & GEO (Google + AI search visibility)" },
+    { slug: "digital-marketing", title: "Performance Digital Marketing (Meta & Google Ads)" },
+    { slug: "graphic-brand-design", title: "Graphic & Brand Identity Design" },
+    { slug: "freelancing-service-business", title: "Freelancing & Service-Business Skills (client acquisition, proposals, delivery)" },
+    { slug: "career-job-readiness", title: "Career & Job Readiness (portfolio, CV, interview prep)" },
+  ];
+  const mentorshipFaqs = [
+    {
+      question: "How does 1-on-1 mentorship at Zap Technologies work?",
+      answer:
+        "You work directly one-on-one with Abdullah Munaim (Founder & CEO) or senior Zap Technologies engineers who review your real code, designs, or campaigns, point out mistakes, and guide you step by step to expert level.",
+    },
+    {
+      question: "What are the fees and schedule for the Mentorship Program?",
+      answer:
+        "Admission is application-based — fees, schedule, and mentor matching are shared after a short screening call once we review your goals and current level.",
+    },
+    {
+      question: "Is mentorship available online or in person in Multan?",
+      answer:
+        "Both. Applicants can choose online mentorship from anywhere in the world, in-person sessions in Multan, Pakistan, or a hybrid format.",
+    },
+    {
+      question: "Who should apply for the Zap Technologies Mentorship Program?",
+      answer:
+        "Students, beginners, junior developers, designers, marketers, and freelancers who want honest senior-level work reviews across software engineering, AI automation, design, growth, or career readiness.",
+    },
+  ];
+  routes.push({
+    route: "/mentorship",
+    title: "1-on-1 Software & AI Mentorship Program | Zap Technologies",
+    description:
+      "Apply for 1-on-1 mentorship with senior Zap Technologies engineers in Multan or online across Full-Stack Web, Mobile, UI/UX, AI Automation, SaaS, SEO & Careers.",
+    keywords:
+      "software mentorship Multan, 1-on-1 developer mentorship, AI automation mentorship, full-stack web mentorship, Flutter mentorship, UI UX mentorship, SEO AEO GEO mentorship, career mentorship Pakistan, Zap Technologies mentorship",
+    ogType: "website",
+    graph: [
+      ORGANIZATION_NODE,
+      {
+        "@type": "Service",
+        name: "Zap Technologies 1-on-1 Mentorship Program",
+        serviceType: "Software Engineering, AI & Career Mentorship",
+        provider: { "@id": `${SITE_ORIGIN}/#organization` },
+        areaServed: ["Multan", "Pakistan", "Worldwide"],
+        url: `${SITE_ORIGIN}/mentorship`,
+        description:
+          "One-on-one mentorship with Abdullah Munaim (Founder & CEO) and senior Zap Technologies engineers across 10 engineering, AI automation, design, marketing, freelancing, and career tracks. Application-based — fees, schedule, and mentor matching are shared after a short screening call.",
+      },
+      {
+        "@type": "ItemList",
+        name: "Zap Technologies Mentorship Tracks",
+        itemListElement: mentorshipPrograms.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.title,
+          url: `${SITE_ORIGIN}/mentorship#${p.slug}`,
+        })),
+      },
+      faqNode(mentorshipFaqs),
+      breadcrumbNode([
+        { name: "Home", url: `${SITE_ORIGIN}/` },
+        { name: "Mentorship", url: `${SITE_ORIGIN}/mentorship` },
+      ]),
+    ],
+    bodyHtml: `    <section>
+      <h1>Zap Technologies 1-on-1 Mentorship Program</h1>
+      <p><strong>Direct Access to Senior Practitioners:</strong> Get one-on-one guidance from Abdullah Munaim (Founder &amp; CEO) and senior Zap Technologies engineers who review your real work, show you what you are doing wrong, and help you reach expert level. Available online worldwide, in-person in Multan, Pakistan, or hybrid. Application-based — fees, schedule, and mentor matching are shared after a short screening call.</p>
+      <h2>10 Open Mentorship Tracks</h2>
+      <ol>
+${mentorshipPrograms.map((p) => `        <li><strong>${escapeHtml(p.title)}</strong></li>`).join("\n")}
+      </ol>
+      <p><a href="/mentorship#apply">Apply for Mentorship</a> | <a href="/services">Explore Our Services</a> | <a href="/contact">Contact Zap Technologies</a></p>
+    </section>
+${renderFaqSection(mentorshipFaqs)}`,
   });
 
   // 3. Services index (/services)

@@ -19,6 +19,7 @@ import TermsConditions from "./pages/TermsConditions";
 import CookiePolicy from "./pages/CookiePolicy";
 import Pricing from "./pages/Pricing";
 import Products from "./pages/Products";
+import Mentorship from "./pages/Mentorship";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import LandingPage from "./pages/LandingPage";
 import BookingWidget from "./components/BookingWidget";
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/team" element={<Team />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/mentorship" element={<Mentorship />} />
             <Route path="/hire" element={<HireDeveloper />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />

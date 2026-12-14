@@ -3,9 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   LogOut, LayoutDashboard, Mail, Users, Settings, 
-  Search, Bell, Menu, X, ChevronDown, Activity, Loader2, Briefcase, DollarSign, FileText
+  Search, Bell, Menu, X, ChevronDown, Activity, Loader2, Briefcase, DollarSign, FileText, GraduationCap
 } from "lucide-react";
 import AdminBlogManager from "@/components/admin/AdminBlogManager";
+import AdminMentorshipManager from "@/components/admin/AdminMentorshipManager";
 import { API_BASE_URL, API_ORIGIN } from "@/lib/apiConfig";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -282,6 +283,13 @@ const AdminDashboard = () => {
             onClick={() => setActiveTab('blog_posts')}
           >
             <FileText className="w-5 h-5 mr-3" /> Blog Posts
+          </Button>
+          <Button 
+            variant={activeTab === 'mentorship' ? "secondary" : "ghost"} 
+            className={`w-full justify-start ${activeTab === 'mentorship' ? 'text-primary font-medium bg-primary/10 hover:bg-primary/20' : 'text-muted-foreground hover:text-foreground'}`}
+            onClick={() => setActiveTab('mentorship')}
+          >
+            <GraduationCap className="w-5 h-5 mr-3" /> Mentorship
           </Button>
           <Button 
             variant={activeTab === 'users' ? "secondary" : "ghost"} 
@@ -826,6 +834,7 @@ const AdminDashboard = () => {
             )}
 
             {activeTab === 'blog_posts' && <AdminBlogManager />}
+            {activeTab === 'mentorship' && <AdminMentorshipManager />}
 
             {(activeTab === 'users' || activeTab === 'settings') && (
               <div className="text-center p-20 text-muted-foreground bg-card rounded-2xl border border-border shadow-sm">
