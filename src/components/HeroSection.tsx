@@ -245,6 +245,26 @@ const HeroSection = () => {
                 </div>
               </div>
             </div>
+
+            {/* TechBehemoths Verification Badge */}
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">
+                Verified Agency Profile
+              </div>
+              <a
+                href="https://techbehemoths.com/company/zap-technologies-studio"
+                target="_blank"
+                rel="noopener"
+                data-techbehemoths-verification
+                className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 hover:border-brand-gold/40 hover:bg-white/[0.06] transition-all"
+              >
+                <img
+                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                  alt="TechBehemoths Verification"
+                  className="h-9 w-auto"
+                />
+              </a>
+            </div>
           </div>
 
           {/* Right Deck (7 cols): Clean Stacked Interactive Work Switcher */}
