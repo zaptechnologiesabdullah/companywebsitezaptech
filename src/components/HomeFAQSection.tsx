@@ -58,8 +58,8 @@ const HomeFAQSection = () => {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
-                06 / Common Questions
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-dark">
+                Common Questions
               </span>
             </div>
 
@@ -90,16 +90,11 @@ const HomeFAQSection = () => {
                   className="rounded-xl border border-border bg-card px-6 py-1 transition-colors data-[state=open]:border-brand-navy/40 data-[state=open]:bg-secondary/40"
                 >
                   <AccordionTrigger className="py-5 text-left hover:no-underline group">
-                    <span className="flex items-start gap-4 pr-4">
-                      <span className="font-mono text-xs font-bold text-brand-gold-dark mt-1 shrink-0">
-                        {faq.num}
-                      </span>
-                      <span className="text-base sm:text-lg font-bold text-foreground group-hover:text-brand-navy transition-colors leading-snug">
-                        {faq.question}
-                      </span>
+                    <span className="pr-4 text-base sm:text-lg font-bold text-foreground group-hover:text-brand-navy transition-colors leading-snug">
+                      {faq.question}
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent className="pb-5 pl-9 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  <AccordionContent className="pb-5 text-sm sm:text-base text-muted-foreground leading-relaxed">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

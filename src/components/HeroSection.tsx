@@ -271,15 +271,12 @@ const HeroSection = () => {
                       setActiveIndex(idx);
                       setIsPaused(true);
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-colors border ${
+                    className={`inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
                       selected
                         ? "bg-white/10 border-brand-gold-light/70 text-white font-semibold"
                         : "bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/25"
                     }`}
                   >
-                    <span className={selected ? "text-brand-gold-light" : "text-slate-500"}>
-                      {item.index}
-                    </span>
                     <span>{item.discipline}</span>
                   </button>
                 );
@@ -316,7 +313,7 @@ const HeroSection = () => {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="min-w-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-gold-light">
-                        Featured Build // {activeItem.index}
+                        Featured Case Study
                       </span>
                       <h2 className="mt-1.5 font-display text-lg sm:text-xl font-bold text-white leading-snug">
                         {activeItem.projectTitle}

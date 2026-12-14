@@ -484,10 +484,7 @@ const BlogDetailPage = () => {
         {/* On-Page FAQ Accordion (paired with FAQPage JSON-LD) */}
         {post.faqs && post.faqs.length > 0 && (
           <section className="mt-14 pt-10 border-t border-border">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Common Questions
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mt-2 mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-6">
               Frequently Asked Questions
             </h2>
             <Accordion type="single" collapsible className="space-y-3">

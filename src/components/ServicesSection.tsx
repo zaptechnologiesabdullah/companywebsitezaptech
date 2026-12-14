@@ -136,8 +136,8 @@ const ServicesSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
-                01 / Capabilities
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-dark">
+                Capabilities
               </span>
             </div>
 
@@ -172,14 +172,10 @@ const ServicesSection = () => {
                       <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-steel-light text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="font-mono text-xs font-semibold text-muted-foreground">
-                        {service.num}
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-gold-dark">
+                        {service.tag}
                       </span>
                     </div>
-
-                    <span className="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold-dark mb-2">
-                      {service.tag}
-                    </span>
 
                     <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-brand-navy transition-colors mb-2.5">
                       {service.title}

@@ -41,8 +41,8 @@ const WhyChooseUsSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold-light" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
-                03 / Why Zap Technologies
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-light">
+                Why Zap Technologies
               </span>
             </div>
 
@@ -74,14 +74,9 @@ const WhyChooseUsSection = () => {
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="font-mono text-xs font-bold text-brand-gold-light">
-                      {usp.num}
-                    </span>
-                    <h3 className="font-bold text-white text-lg sm:text-xl">
-                      {usp.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-bold text-white text-lg sm:text-xl mb-2">
+                    {usp.title}
+                  </h3>
                   <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed">
                     {usp.description}
                   </p>

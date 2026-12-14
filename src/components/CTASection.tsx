@@ -59,8 +59,8 @@ const CTASection = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10 mb-12">
           <div className="inline-flex items-center gap-3">
             <span className="h-[2px] w-7 bg-brand-gold-light" aria-hidden="true" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
-              07 / Start a Project
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-light">
+              Start a Project
             </span>
           </div>
           <span className="text-xs sm:text-sm text-slate-400">

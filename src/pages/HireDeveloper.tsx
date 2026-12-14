@@ -448,10 +448,7 @@ const HireDeveloper = () => {
       <section className="py-16 md:py-24 bg-background border-b border-border">
         <div className="container px-4 mx-auto max-w-6xl">
           <div className="text-center mb-14 max-w-2xl mx-auto">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Available Roles
-            </span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
               Developer Specializations On Demand
             </h2>
           </div>
@@ -954,10 +951,7 @@ const HireDeveloper = () => {
       <section className="py-16 md:py-24 bg-secondary border-t border-border">
         <div className="container px-4 mx-auto max-w-3xl">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Hiring FAQs
-            </span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
               Frequently Asked Questions About Hiring Developers
             </h2>
           </div>

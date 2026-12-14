@@ -27,8 +27,8 @@ const ClientsTestimonialsSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
-                05 / Client Reviews
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-dark">
+                Client Reviews
               </span>
             </div>
 

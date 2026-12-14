@@ -34,8 +34,8 @@ const PortfolioSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
-                02 / Selected Work
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-dark">
+                Selected Work
               </span>
             </div>
 
@@ -91,9 +91,7 @@ const PortfolioSection = () => {
             transition={{ duration: 0.25 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {displayedProjects.map((project, i) => {
-              const numLabel = String(i + 1).padStart(2, "0");
-
+            {displayedProjects.map((project) => {
               return (
                 <button
                   key={project.title}
@@ -109,7 +107,7 @@ const PortfolioSection = () => {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
-                    <span className="absolute top-3 left-3 rounded-md bg-brand-navy-dark/85 backdrop-blur-sm px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-gold-light">
+                    <span className="absolute top-3 left-3 rounded-md bg-brand-navy-dark/85 backdrop-blur-sm px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-gold-light">
                       {project.category}
                     </span>
                   </div>
@@ -117,16 +115,12 @@ const PortfolioSection = () => {
                   {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono text-xs font-semibold text-brand-gold-dark">
-                          {numLabel}
-                        </span>
-                        <ArrowUpRight className="w-4 h-4 text-brand-steel group-hover:text-brand-navy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <div className="flex items-start justify-between gap-2 mb-2.5">
+                        <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-brand-navy transition-colors leading-snug">
+                          {project.title}
+                        </h3>
+                        <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-brand-steel group-hover:text-brand-navy group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </div>
-
-                      <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-brand-navy transition-colors leading-snug mb-2.5">
-                        {project.title}
-                      </h3>
 
                       <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-5">
                         {project.description}

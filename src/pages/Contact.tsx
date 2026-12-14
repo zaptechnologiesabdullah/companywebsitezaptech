@@ -906,10 +906,7 @@ const Contact = () => {
       <section className="py-16 sm:py-24 bg-background">
         <div className="container px-4 max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-dark">
-              Common Questions
-            </span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
               Frequently Asked Questions
             </h2>
           </div>

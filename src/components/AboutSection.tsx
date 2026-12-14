@@ -40,8 +40,8 @@ const AboutSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="h-[2px] w-7 bg-brand-gold" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-dark">
-                04 / How We Work
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold-dark">
+                How We Work
               </span>
             </div>
 
@@ -107,8 +107,8 @@ const AboutSection = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5 mb-1.5">
-                      <span className="font-mono text-xs font-bold text-brand-gold-dark">
-                        STEP {item.step}
+                      <span className="text-xs font-semibold uppercase tracking-wider text-brand-gold-dark">
+                        Step {Number(item.step)}
                       </span>
                       <h3 className="text-lg font-bold text-foreground">
                         {item.title}
