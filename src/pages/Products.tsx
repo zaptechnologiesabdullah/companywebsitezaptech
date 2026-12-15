@@ -25,7 +25,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
 import { useToast } from "@/hooks/use-toast";
-import { SITE_ORIGIN } from "@/lib/apiConfig";
+import { API_BASE_URL, SITE_ORIGIN } from "@/lib/apiConfig";
 import { useSeoHead } from "@/lib/seoHead";
 
 interface Product {
@@ -210,9 +210,13 @@ const Products = () => {
 
   const featuredProduct = PRODUCTS.find((p) => p.featured) || PRODUCTS[0];
 
-  const handleJoinWaitlist = (e: React.FormEvent, productName?: string) => {
+  const handleJoinWaitlist = async (e: React.FormEvent, productName?: string) => {
     e.preventDefault();
-    if (!waitlistEmail || !waitlistEmail.includes("@")) {
+    const resolvedProduct = typeof productName === "string" ? productName : undefined;
+    const trimmedEmail = waitlistEmail.trim();
+    const trimmedName = waitlistName.trim();
+
+    if (!trimmedEmail || !trimmedEmail.includes("@")) {
       toast({
         title: "Please enter a valid email",
         description: "We need a valid work email address to send early access invites.",
@@ -223,17 +227,58 @@ const Products = () => {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      const target = productName ? `for ${productName}` : "for Zap Technologies Products";
+    try {
+      const res = await fetch(`${API_BASE_URL}/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName || "Early Access Subscriber",
+          email: trimmedEmail,
+          subject: resolvedProduct
+            ? `Early Access Waitlist — ${resolvedProduct}`
+            : "Early Access Waitlist — Zap Product Suite",
+          message: resolvedProduct
+            ? `Requested early beta access for ${resolvedProduct}.`
+            : "Requested early access updates for Zap Technologies products.",
+          meta_data: {
+            source: "products_waitlist",
+            product: resolvedProduct || "All Products",
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(
+          errData?.message || "Could not register your email right now. Please try again."
+        );
+      }
+
+      const target = resolvedProduct
+        ? `for ${resolvedProduct}`
+        : "for Zap Technologies Products";
       toast({
         title: "You're on the Early Access List",
-        description: `Thank you${waitlistName ? `, ${waitlistName}` : ""}! We've registered ${waitlistEmail} ${target}.`,
+        description: `Thank you${trimmedName ? `, ${trimmedName}` : ""}! We've registered ${trimmedEmail} ${target} and sent a confirmation email.`,
       });
       setWaitlistEmail("");
       setWaitlistName("");
       setActiveModalProduct(null);
-    }, 600);
+    } catch (err) {
+      toast({
+        title: "Could not join waitlist",
+        description:
+          err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again shortly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

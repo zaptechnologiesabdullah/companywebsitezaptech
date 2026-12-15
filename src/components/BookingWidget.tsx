@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { format, addDays, isAfter, isBefore, startOfDay } from "date-fns";
 import { cn } from "@/lib/utils";
+import { API_BASE_URL } from "@/lib/apiConfig";
 
 type Step = "date" | "time" | "form" | "confirm";
 
@@ -115,8 +116,8 @@ const BookingWidget = () => {
       if (error) throw error;
 
       // Send notification email
+      const meetingType = meetingTypes.find((mt) => mt.id === selectedMeetingType);
       try {
-        const meetingType = meetingTypes.find((mt) => mt.id === selectedMeetingType);
         await supabase.functions.invoke("send-booking-email", {
           body: {
             type: "new_booking",
@@ -130,6 +131,32 @@ const BookingWidget = () => {
         });
       } catch (e) {
         console.error("Email notification failed:", e);
+      }
+
+      // Trigger Laravel Hostinger SMTP auto-reply email (non-blocking)
+      try {
+        await fetch(`${API_BASE_URL}/contact`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone || null,
+            subject: `Meeting Booking — ${meetingType?.name || "Strategy Call"}`,
+            message: `Scheduled ${meetingType?.name || "Meeting"} on ${dateStr} at ${selectedTime}.`,
+            meta_data: {
+              source: "booking_widget",
+              meeting_type: meetingType?.name || "Meeting",
+              booking_date: dateStr,
+              booking_time: selectedTime || "",
+            },
+          }),
+        });
+      } catch (e) {
+        console.error("Auto-reply API notification failed:", e);
       }
     },
     onSuccess: () => {
