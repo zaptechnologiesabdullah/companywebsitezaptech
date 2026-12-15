@@ -1000,19 +1000,32 @@ ${renderFaqSection(svc.faqs)}`,
 
   // 5. Products (/products)
   const products = [
-    { name: "ZapFlow AI", cat: "AI Tools", status: "Private Beta", desc: "Autonomous AI workflow and multi-agent orchestration platform." },
-    { name: "ZapScale CRM", cat: "SaaS Platforms", status: "In Active Development", desc: "AI-assisted lead scoring and agency relationship hub." },
-    { name: "ZapDeploy Cloud", cat: "Cloud Tools", status: "Internal Alpha", desc: "Zero-config serverless DevOps and automated CI/CD." },
-    { name: "ZapAnalytics Pro", cat: "SaaS Platforms", status: "Pre-Launch", desc: "Privacy-first real-time web and product analytics." },
-    { name: "ZapDesk AI Support", cat: "AI Tools", status: "In Active Development", desc: "Knowledge-grounded AI helpdesk and automated ticket resolution." },
-    { name: "ZapCommerce Core", cat: "Developer Utilities", status: "Pre-Launch", desc: "Headless high-speed commerce engine for Next.js." },
+    {
+      name: "ZapLance AI",
+      cat: "AI Tools",
+      status: "Private Beta",
+      desc: "AI-powered freelance and business growth system helping freelancers and businesses grow together with intelligent talent matching, AI scope and proposal drafting, milestone delivery tracking, and automated client workflows.",
+    },
+    {
+      name: "Mazdoor App",
+      cat: "Mobile & On-Demand",
+      status: "In Active Development",
+      desc: "Instant hyper-local home and skilled labor services app connecting households and local businesses with verified electricians, plumbers, AC technicians, carpenters, painters, and handymen within specific local areas.",
+    },
+    {
+      name: "ZapDeploy Cloud",
+      cat: "Cloud Tools",
+      status: "Internal Alpha",
+      desc: "Zero-config serverless DevOps and automated CI/CD.",
+    },
   ];
   routes.push({
     route: "/products",
-    title: "AI & SaaS Products Suite | Zap Technologies",
+    title: "ZapLance AI, Mazdoor App & ZapDeploy Cloud | Zap Technologies Products",
     description:
-      "Discover Zap Technologies' in-house AI and SaaS products: ZapFlow AI, ZapScale CRM, ZapDeploy Cloud, ZapAnalytics Pro, ZapDesk AI Support, and ZapCommerce Core.",
-    keywords: "ZapFlow AI, ZapScale CRM, AI SaaS products, multi-agent orchestration, Zap Technologies products",
+      "Explore Zap Technologies' in-house software products: ZapLance AI (AI freelance & business growth), Mazdoor App (hyper-local skilled labor services), and ZapDeploy Cloud (serverless DevOps).",
+    keywords:
+      "ZapLance AI, Mazdoor App, ZapDeploy Cloud, AI freelance platform, hyper-local skilled labor app Pakistan, serverless DevOps, Zap Technologies products",
     ogType: "website",
     graph: [
       ORGANIZATION_NODE,
@@ -1027,7 +1040,7 @@ ${renderFaqSection(svc.faqs)}`,
             name: p.name,
             applicationCategory: p.cat,
             description: p.desc,
-            operatingSystem: "Web",
+            operatingSystem: p.cat === "Mobile & On-Demand" ? "iOS, Android, Web" : "Web, Cloud",
             author: { "@id": `${SITE_ORIGIN}/#organization` },
           },
         })),
@@ -1038,8 +1051,8 @@ ${renderFaqSection(svc.faqs)}`,
       ]),
     ],
     bodyHtml: `    <section>
-      <h1>Zap Technologies AI &amp; SaaS Product Suite</h1>
-      <p>Alongside client engineering, Zap Technologies builds in-house AI workflow, CRM, analytics, and headless commerce software.</p>
+      <h1>Zap Technologies Software &amp; AI Products</h1>
+      <p>Alongside client engineering, Zap Technologies builds in-house products spanning AI-powered freelance and business growth, hyper-local on-demand services, and cloud DevOps automation.</p>
       <ul>
 ${products.map((p) => `        <li><h2>${escapeHtml(p.name)} (${escapeHtml(p.status)})</h2><p>${escapeHtml(p.desc)}</p></li>`).join("\n")}
       </ul>

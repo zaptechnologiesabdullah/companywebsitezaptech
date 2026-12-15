@@ -69,12 +69,9 @@
 ---
 
 ## In-House Product Suite (`https://zaptechnologies.online/products`)
-1. **ZapFlow AI** (*Private Beta* — AI Tools): Autonomous AI workflow & multi-agent orchestration platform with visual builder, memory management, Slack/HubSpot/Webhook integrations, and enterprise audit logging.
-2. **ZapScale CRM** (*In Active Development* — SaaS Platforms): AI-assisted lead scoring and agency relationship hub with automated lead enrichment, Kanban pipelines, proposal generation, and WhatsApp/Email sequences.
+1. **ZapLance AI** (*Private Beta* — AI Tools): AI-powered freelance & business growth system built for the modern AI era, helping freelancers and businesses grow together with intelligent talent-to-project matching, AI scope and proposal drafting, milestone delivery tracking, and automated client workflows.
+2. **Mazdoor App** (*In Active Development* — Mobile & On-Demand): Instant hyper-local home & skilled labor services app connecting households and local businesses with verified electricians, plumbers, AC technicians, carpenters, painters, and handymen within specific geo-fenced local areas (Urdu & English).
 3. **ZapDeploy Cloud** (*Internal Alpha* — Cloud Tools): Zero-config serverless DevOps & automated CI/CD platform.
-4. **ZapAnalytics Pro** (*Pre-Launch* — SaaS Platforms): Privacy-first real-time web and product analytics.
-5. **ZapDesk AI Support** (*In Active Development* — AI Tools): Knowledge-grounded AI helpdesk and automated ticket resolution.
-6. **ZapCommerce Core** (*Pre-Launch* — Developer Utilities): Headless high-speed commerce engine for Next.js.
 
 ---
 

@@ -246,24 +246,80 @@ const HeroSection = () => {
               </div>
             </div>
 
-            {/* TechBehemoths Verification Badge */}
+            {/* Verified Agency Profiles */}
             <div className="mt-8 pt-6 border-t border-white/10">
               <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 mb-3">
-                Verified Agency Profile
+                Verified Agency Profiles
               </div>
-              <a
-                href="https://techbehemoths.com/company/zap-technologies-studio"
-                target="_blank"
-                rel="noopener"
-                data-techbehemoths-verification
-                className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 hover:border-brand-gold/40 hover:bg-white/[0.06] transition-all"
-              >
-                <img
-                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
-                  alt="TechBehemoths Verification"
-                  className="h-9 w-auto"
-                />
-              </a>
+              <div className="flex flex-wrap items-stretch gap-2.5">
+                {/* 1. TechBehemoths Verified Badge */}
+                <a
+                  href="https://techbehemoths.com/company/zap-technologies-studio"
+                  target="_blank"
+                  rel="noopener"
+                  data-techbehemoths-verification
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 hover:border-brand-gold/50 hover:bg-white/[0.08] transition-all"
+                >
+                  <img
+                    src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                    alt="TechBehemoths Verification"
+                    className="h-7 sm:h-8 w-auto"
+                  />
+                </a>
+
+                {/* 2. Google Business Profile */}
+                <div className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+                    />
+                  </svg>
+                  <div className="leading-tight">
+                    <div className="text-xs sm:text-[13px] font-bold text-white">Google</div>
+                    <div className="text-[10px] sm:text-[11px] font-medium text-brand-gold-light/90">
+                      Business Profile
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. LinkedIn Business Profile */}
+                <div className="inline-flex min-h-[52px] items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                    <path
+                      fill="#FFFFFF"
+                      d="M7.52 9.48v9.04H4.51V9.48h3.01zm-1.5-4.78a1.75 1.75 0 110 3.5 1.75 1.75 0 010-3.5zm13.47 8.46v5.36h-3v-4.99c0-1.25-.45-2.11-1.57-2.11-.86 0-1.37.58-1.59 1.14-.08.2-.1.48-.1.76v5.2h-3s.04-8.44 0-9.04h3v1.28c.4-.62 1.11-1.5 2.71-1.5 1.98 0 3.55 1.29 3.55 4.07v-.17z"
+                    />
+                  </svg>
+                  <div className="leading-tight">
+                    <div className="text-xs sm:text-[13px] font-bold text-white">LinkedIn</div>
+                    <div className="text-[10px] sm:text-[11px] font-medium text-brand-gold-light/90">
+                      Business Profile
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -363,21 +419,27 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Bottom Monochrome Client Trust Strip */}
-      <div className="relative z-10 border-t border-white/10 bg-white/[0.02]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400 shrink-0">
-            Trusted Across 12+ Industries
-          </span>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap items-center justify-center md:justify-end gap-x-8 gap-y-4">
-            {clientLogos.slice(0, 6).map((client) => (
-              <img
+      {/* Bottom High-Visibility Client Trust Strip */}
+      <div className="relative z-10 border-t border-white/10 bg-white/[0.03]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-300">
+              Trusted Across 12+ Industries
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3 w-full">
+            {clientLogos.map((client) => (
+              <div
                 key={client.name}
-                src={client.logo}
-                alt={client.name}
-                loading="lazy"
-                className="h-6 sm:h-7 w-auto max-w-[110px] object-contain brightness-0 invert opacity-55 hover:opacity-95 transition-opacity"
-              />
+                className="h-12 sm:h-14 rounded-xl bg-white/95 border border-white/25 shadow-sm overflow-hidden flex items-center justify-center px-2 transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  loading="lazy"
+                  className="w-[132px] sm:w-[140px] lg:w-full h-auto max-w-none scale-[1.28] object-contain"
+                />
+              </div>
             ))}
           </div>
         </div>

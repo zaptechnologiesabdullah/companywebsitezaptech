@@ -9,9 +9,8 @@ import {
   Cloud,
   Zap,
   ShieldCheck,
-  Layers,
   Bot,
-  Code,
+  Wrench,
   Check,
   X,
   Mail,
@@ -34,7 +33,7 @@ interface Product {
   name: string;
   tagline: string;
   description: string;
-  category: "AI Tools" | "SaaS Platforms" | "Cloud Tools" | "Developer Utilities";
+  category: "AI Tools" | "Mobile & On-Demand" | "Cloud Tools";
   status: "Private Beta" | "In Active Development" | "Internal Alpha" | "Pre-Launch";
   estimatedRelease: string;
   icon: LucideIcon;
@@ -48,47 +47,48 @@ interface Product {
 
 const PRODUCTS: Product[] = [
   {
-    id: "zapflow-ai",
-    name: "ZapFlow AI",
-    tagline: "Autonomous AI Workflow & Multi-Agent Orchestration Platform",
+    id: "zaplance-ai",
+    name: "ZapLance AI",
+    tagline: "AI-Powered Freelance & Business Growth System",
     description:
-      "ZapFlow AI enables businesses to build, deploy, and monitor autonomous AI agents that handle customer support, data extraction, workflow automation, and operational tasks reliably.",
+      "Built for the modern AI era, ZapLance AI helps freelancers and businesses grow together—combining intelligent talent-to-project matching, AI scope and proposal drafting, milestone delivery tracking, and automated client workflows.",
     category: "AI Tools",
     status: "Private Beta",
-    estimatedRelease: "Q4 2026",
+    estimatedRelease: "Q1 2027",
     icon: Bot,
-    badgeText: "Private Beta • Early Access",
+    badgeText: "Flagship • AI Freelance & Business Growth",
     featured: true,
     features: [
-      "Visual drag-and-drop AI workflow builder",
-      "Multi-agent collaboration & persistent memory",
-      "Native integrations with Slack, HubSpot, Zapier & Webhooks",
-      "Enterprise security, role-based access & audit logging",
+      "AI smart-matching connecting growing businesses with vetted freelancers",
+      "AI scope, proposal & milestone copilot for faster project kickoffs",
+      "Shared delivery workspace with approvals, time/milestone tracking & invoicing",
+      "Growth insights & AI workflow tools tailored for freelancers and agencies",
     ],
-    techStack: ["Python", "FastAPI", "React", "PGVector", "LLM APIs"],
-    targetAudience: "Startups, Agencies, SaaS Founders, and Operations Teams",
-    highlights: "Cut repetitive operational overhead with auditable multi-agent workflows.",
+    techStack: ["React", "Next.js", "Laravel", "Python", "LLM APIs", "PostgreSQL"],
+    targetAudience: "Freelancers, Agencies, Startups & Growing Businesses",
+    highlights:
+      "Connect talent and businesses faster with AI-assisted scoping and reliable milestone delivery.",
   },
   {
-    id: "zapscale-crm",
-    name: "ZapScale CRM",
-    tagline: "AI-Assisted Lead Scoring & Agency Relationship Hub",
+    id: "mazdoor-app",
+    name: "Mazdoor App",
+    tagline: "Instant Hyper-Local Home & Skilled Labor Services App",
     description:
-      "Built specifically for digital agencies and B2B teams. ZapScale CRM automates lead enrichment, deal pipelines, and client onboarding with clear revenue visibility.",
-    category: "SaaS Platforms",
+      "Mazdoor App connects households and local businesses with verified skilled workers—electricians, plumbers, AC technicians, carpenters, painters, and handymen—delivering instant on-demand services within specific geo-fenced local areas.",
+    category: "Mobile & On-Demand",
     status: "In Active Development",
     estimatedRelease: "Q1 2027",
-    icon: Zap,
-    badgeText: "In Development",
+    icon: Wrench,
+    badgeText: "On-Demand Local Services",
     features: [
-      "Automated lead enrichment & company intelligence",
-      "Multi-stage sales pipeline with Kanban management",
-      "Automated proposal generation & e-signatures",
-      "Built-in WhatsApp & email follow-up sequences",
+      "Geo-fenced neighborhood matching for rapid technician dispatch",
+      "Instant booking for electricians, plumbers, AC repair, carpentry & maintenance",
+      "Verified technician profiles with upfront rates & customer ratings",
+      "Easy mobile experience (Urdu & English) with live service status updates",
     ],
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS", "Redis"],
-    targetAudience: "Digital Agencies, B2B SaaS, and Consulting Teams",
-    highlights: "Engage high-intent prospects faster with unified pipeline automation.",
+    techStack: ["Flutter", "Laravel", "MySQL", "Google Maps API", "Firebase"],
+    targetAudience: "Households, Offices, Property Managers & Skilled Technicians",
+    highlights: "Book trusted local technicians in minutes within active neighborhood zones.",
   },
   {
     id: "zapdeploy-cloud",
@@ -111,72 +111,9 @@ const PRODUCTS: Product[] = [
     targetAudience: "Software Engineers, DevOps Leads, and Product Teams",
     highlights: "Ship staging and production environments in under a minute.",
   },
-  {
-    id: "zapanalytics-pro",
-    name: "ZapAnalytics Pro",
-    tagline: "Privacy-First Real-Time Web & Product Analytics",
-    description:
-      "Lightweight, privacy-respecting website and product analytics that deliver clear conversion insights without intrusive tracking cookies.",
-    category: "SaaS Platforms",
-    status: "Pre-Launch",
-    estimatedRelease: "Q2 2027",
-    icon: Layers,
-    badgeText: "Pre-Launch",
-    features: [
-      "No cookie banner required (GDPR & CCPA compliant)",
-      "Lightweight tracking script (< 1KB footprint)",
-      "Real-time event tracking & conversion funnels",
-      "Custom goals & scheduled executive digests",
-    ],
-    techStack: ["ClickHouse", "Rust", "React", "TypeScript"],
-    targetAudience: "E-commerce Brands, SaaS Founders, and Growth Teams",
-    highlights: "Measure visitor behavior accurately without sacrificing user privacy.",
-  },
-  {
-    id: "zapdesk-support",
-    name: "ZapDesk AI Support",
-    tagline: "Knowledge-Grounded AI Helpdesk & Ticket Resolution",
-    description:
-      "Train a support assistant on your documentation, FAQs, and internal guides to resolve routine customer inquiries around the clock with clean human handoff.",
-    category: "AI Tools",
-    status: "In Active Development",
-    estimatedRelease: "Q2 2027",
-    icon: Cpu,
-    badgeText: "In Development",
-    features: [
-      "Auto-syncs with live documentation, PDFs & help centers",
-      "Seamless human-in-the-loop agent escalation",
-      "Multilingual support with automatic detection",
-      "White-label branding & lightweight embed widget",
-    ],
-    techStack: ["Python", "LangChain", "React", "PostgreSQL"],
-    targetAudience: "E-commerce Stores, SaaS Platforms, and Support Teams",
-    highlights: "Deliver instant, accurate answers 24/7 while keeping humans in control.",
-  },
-  {
-    id: "zapcommerce-core",
-    name: "ZapCommerce Core",
-    tagline: "Headless High-Speed Commerce Engine for Next.js",
-    description:
-      "A developer-first headless commerce foundation engineered for fast checkouts, multi-currency billing, and clean ERP or API integrations.",
-    category: "Developer Utilities",
-    status: "Pre-Launch",
-    estimatedRelease: "Q3 2027",
-    icon: Code,
-    badgeText: "Blueprint Phase",
-    features: [
-      "Fast storefront rendering with Next.js App Router",
-      "Stripe, PayPal, and regional payment gateway SDKs",
-      "Multi-currency catalogs & localized pricing",
-      "Automated tax calculation & invoice generation",
-    ],
-    techStack: ["TypeScript", "Next.js", "GraphQL", "Stripe API"],
-    targetAudience: "E-commerce Teams, Retail Brands, and Agencies",
-    highlights: "Increase checkout conversion by removing storefront latency.",
-  },
 ];
 
-const CATEGORIES = ["All Products", "AI Tools", "SaaS Platforms", "Cloud Tools", "Developer Utilities"];
+const CATEGORIES = ["All Products", "AI Tools", "Mobile & On-Demand", "Cloud Tools"];
 
 const STANDARDS = [
   {
@@ -211,16 +148,17 @@ const Products = () => {
     const origin = SITE_ORIGIN;
     const url = `${origin}/products`;
     return {
-      title: "AI Software & SaaS Products Ecosystem | Zap Technologies",
+      title: "Products — ZapLance AI, Mazdoor App & ZapDeploy Cloud | Zap Technologies",
       description:
-        "Explore Zap Technologies' upcoming SaaS and AI product suite: ZapFlow AI, ZapScale CRM, ZapDeploy Cloud, ZapAnalytics Pro, ZapDesk AI Support, and ZapCommerce Core.",
+        "Explore Zap Technologies' in-house product suite: ZapLance AI (AI freelance & business growth system), Mazdoor App (hyper-local on-demand skilled labor services), and ZapDeploy Cloud.",
       keywords: [
         "Zap Technologies products",
-        "ZapFlow AI",
-        "AI workflow orchestration",
-        "agency CRM SaaS",
+        "ZapLance AI",
+        "AI freelance platform",
+        "Mazdoor App",
+        "on-demand home services app",
+        "ZapDeploy Cloud",
         "serverless DevOps platform",
-        "privacy-first web analytics",
       ],
       canonical: url,
       robots: "index, follow, max-image-preview:large, max-snippet:-1",
@@ -232,7 +170,7 @@ const Products = () => {
           {
             "@type": "ItemList",
             "@id": `${url}#products`,
-            name: "Zap Technologies Software & SaaS Products",
+            name: "Zap Technologies Software & Mobile Products",
             itemListElement: PRODUCTS.map((p, idx) => ({
               "@type": "ListItem",
               position: idx + 1,
@@ -240,7 +178,8 @@ const Products = () => {
                 "@type": "SoftwareApplication",
                 name: p.name,
                 applicationCategory: p.category,
-                operatingSystem: "Web, Cloud",
+                operatingSystem:
+                  p.category === "Mobile & On-Demand" ? "iOS, Android, Web" : "Web, Cloud",
                 description: p.description,
                 creator: {
                   "@type": "Organization",
@@ -318,7 +257,7 @@ const Products = () => {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
-              Alongside client engineering, we are building focused AI workflow tools, agency SaaS platforms, and cloud utilities. Join early access to test releases first.
+              Alongside client engineering, we are building ZapLance AI for freelance and business growth, Mazdoor App for instant local services, and ZapDeploy Cloud for automated deployments. Join early access to test releases first.
             </p>
 
             {/* Quick Email Waitlist */}
@@ -452,7 +391,9 @@ const Products = () => {
                   </div>
                   <div className="p-3.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between gap-4">
                     <span className="text-white/65">Built For</span>
-                    <span className="text-white font-medium text-right">Startups &amp; Agencies</span>
+                    <span className="text-white font-medium text-right">
+                      {featuredProduct.targetAudience}
+                    </span>
                   </div>
                   <div className="p-3.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between gap-4">
                     <span className="text-white/65">Target Release</span>
@@ -494,7 +435,7 @@ const Products = () => {
               Upcoming Product Catalog
             </h2>
             <p className="text-muted-foreground text-base">
-              Focused software tools engineered to solve operational, analytics, and deployment bottlenecks.
+              Practical software platforms built for freelance growth, hyper-local on-demand services, and automated cloud deployments.
             </p>
 
             {/* Category Filter Tabs */}

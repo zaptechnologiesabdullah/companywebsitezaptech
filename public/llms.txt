@@ -37,7 +37,7 @@
 - [Hire a Software Developer / Team](https://zaptechnologies.online/hire): Hire individual vetted developers or full dedicated engineering squads.
 - [1-on-1 Mentorship Program](https://zaptechnologies.online/mentorship): Direct 1-on-1 mentorship with Abdullah Munaim (Founder & CEO) and senior Zap Technologies engineers across 10 engineering, AI, design, growth, and career tracks (online, in-person Multan, or hybrid).
 - [Services](https://zaptechnologies.online/services): Full catalog of 9 digital engineering, AI, design, and growth services.
-- [Products](https://zaptechnologies.online/products): In-house AI & SaaS product suite (ZapFlow AI, ZapScale CRM, ZapDeploy Cloud, ZapAnalytics Pro, ZapDesk AI Support, ZapCommerce Core).
+- [Products](https://zaptechnologies.online/products): In-house software & AI products — ZapLance AI (AI freelance & business growth system), Mazdoor App (instant hyper-local skilled labor services app), and ZapDeploy Cloud (zero-config serverless DevOps & automated CI/CD).
 - [Portfolio](https://zaptechnologies.online/portfolio): Case studies across web platforms, mobile apps, UI/UX, AI SaaS, and cloud engineering.
 - [Pricing & Packages](https://zaptechnologies.online/pricing): Transparent web, mobile, and hourly advisory packages with milestone-based delivery.
 - [Engineering & AI Blog](https://zaptechnologies.online/blog): 11 in-depth guides on hiring developers, MVP architecture, AI engineering, web/mobile costs, and SEO/AEO/GEO.
